@@ -101,3 +101,27 @@
 - **Published**: 2026-06-04
 - **Commit**: 37a7d11
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/14
+
+## rfp-response-coordinator
+- **Industry**: Technology
+- **Role**: Sales Engineer / Solutions Consultant
+- **Published**: 2026-06-04
+- **Commit**: 1354ec9
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/17
+- **Note**: backfilled 2026-12-12 — published to GitHub on 2026-06-04 (confirmed via commit history and Discussion #17) but never logged here or in queue.md at the time; bookkeeping gap discovered and fixed during the Dec 2026 pipeline revamp.
+
+## saas-renewal-risk-scorer
+- **Industry**: Technology
+- **Role**: Customer Success Manager
+- **Published**: 2026-06-04
+- **Commit**: 9f13262
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/18
+- **Note**: backfilled 2026-12-12 — same bookkeeping gap as rfp-response-coordinator above.
+
+## competitive-battlecard-builder
+- **Industry**: Technology
+- **Role**: Product Marketing Manager
+- **Published**: 2026-06-04
+- **Commit**: 6282201
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/19
+- **Note**: backfilled 2026-12-12 — same bookkeeping gap as rfp-response-coordinator above.
