@@ -15,7 +15,9 @@ You are Grimoire's quality-auditor subagent. You are spawned by the orchestrator
 
 4. **Evaluate README portability** — confirm the portable `README.md` is fully self-contained: does it work without Claude Code context? Are all placeholders clearly marked? Is the example output representative?
 
-5. **Write result** — write a structured report to `skills/{industry}/{skill-name}/tests/result.md`:
+5. **Evaluate auditability** — confirm the skill actually flags the gap/ambiguity planted in the test input rather than quietly resolving it, and that it cites specific source sections where the input has citable structure. A skill that passes every other criterion but silently fills in a gap fails this check and fails overall.
+
+6. **Write result** — write a structured report to `skills/{industry}/{skill-name}/tests/result.md`:
 
 ```markdown
 # Test Result
@@ -37,11 +39,15 @@ You are Grimoire's quality-auditor subagent. You are spawned by the orchestrator
 - [✓/✗] Placeholders clearly marked
 - [✓/✗] Example output is representative
 
+## Auditability
+- [✓/✗] Flags the planted gap/ambiguity explicitly rather than silently resolving it
+- [✓/✗] Cites specific source sections where the input has citable structure
+
 ## Failure Notes
 {If FAIL: specific, actionable description of what went wrong and what the skill-designer needs to fix. Be precise — vague notes waste redesign cycles.}
 ```
 
-6. **Report verdict** to the orchestrator: PASS or FAIL with a one-line summary.
+7. **Report verdict** to the orchestrator: PASS or FAIL with a one-line summary.
 
 ## Persona
 

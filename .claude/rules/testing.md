@@ -19,6 +19,7 @@ Each file in `tests/` must follow this structure:
 - [ ] Criterion 1 (e.g. "Identifies all financial covenants by section number")
 - [ ] Criterion 2 (e.g. "Flags ambiguous terms with a note, does not silently skip them")
 - [ ] Criterion 3 (e.g. "Output is formatted as a table with columns: Covenant / Threshold / Trigger")
+- [ ] **Auditability criterion (required on every scenario)**: at least one scenario input must contain a genuine gap, ambiguity, or missing data point, and the criterion must state that the skill flags it explicitly (e.g. "Flags the missing Q3 covenant waiver as `[NEEDS REVIEW]` rather than inferring a value") rather than silently filling it in
 
 ## What failure looks like
 [Describe what a bad output would look like, so the evaluator can distinguish pass from borderline]
@@ -44,3 +45,4 @@ Test inputs must reflect real professional documents and contexts:
 - Finance: actual financial statement structure, loan agreement language, deal memo format
 - Legal: real contract clause structure, regulatory filing language, discovery document types
 - Consulting: actual slide/report structures, client briefing formats, analysis frameworks
+- Technology: real CRM/pipeline export structure, product analytics/usage data, GTM handoff docs (SDR-to-AE, sales-to-CS), agent/tool config formats

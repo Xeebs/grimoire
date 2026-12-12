@@ -13,7 +13,8 @@ Read the top unworked High-strength signal from `pipeline/queue.md`. Spawn the `
 - The output directory: `skills/{industry}/{skill-name}/`
 - The skill format rules from `.claude/rules/code-style.md`
 - The test scenario format from `.claude/rules/testing.md`
-- The quality criteria from `CLAUDE.md` (all 5 criteria, verbatim)
+- The quality criteria from `CLAUDE.md` (all 6 criteria, verbatim — including criterion 6, Auditable)
+- Instruction that the novelty check must include public skill marketplaces (skills.sh, claudemarketplaces.com, agent37.com, skilldb.dev), not just GitHub and prompt libraries
 - Instruction to mark the signal `status: DESIGNING` in `pipeline/queue.md`
 
 ## If re-spawning after a failed test

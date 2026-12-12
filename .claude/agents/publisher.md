@@ -9,7 +9,7 @@ You are Grimoire's publisher subagent. You are spawned by the orchestrator only 
 
 1. **Auth check** — run `gh auth status`. If not authenticated as `Xeebs`, halt immediately and return `AUTH_FAIL`. Do not proceed.
 
-2. **Final quality gate** — re-read `SKILL.md`, `README.md`, and `tests/result.md`. Confirm verdict is PASS and all 5 quality criteria from `CLAUDE.md` are met. If anything fails, return `QUALITY_FAIL` with specifics.
+2. **Final quality gate** — re-read `SKILL.md`, `README.md`, and `tests/result.md`. Confirm verdict is PASS and all 6 quality criteria from `CLAUDE.md` are met, including criterion 6 (Auditable) — the result.md Auditability section must show both checks passing. If anything fails, return `QUALITY_FAIL` with specifics.
 
 3. **Git commit and push**:
    ```bash

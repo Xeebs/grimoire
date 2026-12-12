@@ -1,7 +1,7 @@
 # Grimoire — AI Skills Lab
 
 ## Mission
-Continuously research, design, test, and publish high-quality AI skills for the modern information-economy workforce. Target industries: **Finance & Banking**, **Legal**, **Consulting & Knowledge Work**.
+Continuously research, design, test, and publish high-quality AI skills for the modern information-economy workforce. Target industries: **Finance & Banking**, **Legal**, **Consulting & Knowledge Work**, **Technology & GTM**.
 
 Grimoire publishes to GitHub: `Xeebs/grimoire`
 
@@ -24,7 +24,7 @@ Each subagent receives a fully self-contained prompt including all file paths, s
 
 ## Autonomous Heartbeat Protocol
 
-This project runs on an **hourly heartbeat**. On every cycle, check `pipeline/state.json` first and resume from the recorded phase:
+This project runs on an **hourly heartbeat**, driven by `scripts/heartbeat.sh` via cron (`15 * * * *`), mirroring the single-worker-lock pattern used by the sibling `Iris` project. Each firing invokes `claude -p` headlessly in this directory with `--permission-mode auto --permission-prompts none`, holds an flock on `pipeline/worker.lock` for the duration (so an overlapping firing skips rather than running concurrently — two workers editing `pipeline/state.json`/`queue.md` at once is the exact failure mode Iris hit in production), and logs to `logs/heartbeat-{YYYYMMDD}.log` (pruned after 30 days) plus `logs/cron.log`. Touch `pipeline/PAUSED` to halt every future firing until the file is removed. On every cycle, check `pipeline/state.json` first and resume from the recorded phase:
 
 ### Phase 1 — Resume Check
 Read `pipeline/state.json`. Identify `current_phase` and `active_skill`. If a skill is mid-flight, resume from that phase. If the previous cycle completed cleanly, start at Phase 2.
@@ -33,10 +33,10 @@ Read `pipeline/state.json`. Identify `current_phase` and `active_skill`. If a sk
 Spawn the **researcher subagent** with task: check `Xeebs/grimoire` GitHub Issues and Discussions for new comments or feedback since the last cycle. Log actionable items as signals in `pipeline/queue.md` with `type: FEEDBACK`. Post a response to any unanswered issues.
 
 ### Phase 3 — Research
-Spawn the **researcher subagent** with task: scan GitHub, Hacker News, Reddit, and practitioner blogs for AI workflow gap signals in Finance, Legal, and Consulting. Append 3–5 new High/Medium signals to `pipeline/queue.md`. Skip duplicates.
+Spawn the **researcher subagent** with task: scan GitHub, Hacker News, Reddit, practitioner blogs, and industry analyst reports for AI workflow gap signals in Finance, Legal, Consulting, and Technology & GTM. Append 3–5 new High/Medium signals to `pipeline/queue.md`. Skip duplicates. A signal already saturated on public skill marketplaces (see `.claude/rules/api-conventions.md`) is scored no higher than Low.
 
 ### Phase 4 — Ideate & Design
-Spawn the **skill-designer subagent** with task: select the top unworked High-strength signal from `pipeline/queue.md`, perform a novelty check, and produce `SKILL.md`, `README.md`, and 2 test scenario files in `skills/{industry}/{skill-name}/`. Mark the signal `status: DESIGNING` in the queue.
+Spawn the **skill-designer subagent** with task: select the top unworked High-strength signal from `pipeline/queue.md`, perform a novelty check — including a search of public skill marketplaces (skills.sh, claudemarketplaces.com, agent37.com, skilldb.dev), not just prompt libraries and GitHub — and produce `SKILL.md`, `README.md`, and 2 test scenario files in `skills/{industry}/{skill-name}/`. Every skill's guardrails must specify how it flags low-confidence or unsupported output instead of asserting it silently (see Quality Bar criterion 6, Auditable). Mark the signal `status: DESIGNING` in the queue.
 
 ### Phase 5 — Test
 Spawn the **quality-auditor subagent** with task: run the skill against both test scenarios, evaluate each criterion, and write a pass/fail report to `skills/{industry}/{skill-name}/tests/result.md`. If it fails, re-spawn the skill-designer with the failure notes attached (max 3 attempts total). Mark signal `status: TESTING`.
@@ -58,6 +58,7 @@ A skill must meet **all** of the following before publishing:
 3. **Industry-grounded** — Uses correct terminology, document types, and role titles from the target industry.
 4. **Tested** — Passes at least 2 realistic scenario tests with pre-defined expected output criteria.
 5. **Dual-format** — Ships both `SKILL.md` (Claude Code) and `README.md` (portable prompt template).
+6. **Auditable** — Explicitly flags any input gap, low-confidence inference, or unsupported claim in its output rather than presenting it as fact. Where the workflow step involves citable source material (filings, contracts, financials), output cites the specific section or line it draws from. This is the adoption blocker practitioners report most: see the 2026 Thomson Reuters Future of Professionals findings that 91% of professionals say their organization falls short of what AI could deliver, and that unsanctioned, ungoverned AI tool use is already widespread in professional services.
 
 If a skill fails the quality bar after 3 design attempts, mark it `status: DEPRIORITIZED` and move to the next signal.
 
@@ -77,16 +78,20 @@ skills/
         result.md         # Written by the quality-auditor subagent after testing
 ```
 
-Industries: `finance/`, `legal/`, `consulting/`
+Industries: `finance/`, `legal/`, `consulting/`, `technology/`
 
 ---
 
 ## Research Sources (Priority Order)
 
-1. **GitHub** — issues and discussions in legaltech, fintech, and consulting repos mentioning AI friction
+1. **GitHub** — issues and discussions in legaltech, fintech, consulting, and AI-agent/GTM-tooling repos mentioning AI friction
 2. **Hacker News** — threads about AI in professional/knowledge work
-3. **Reddit** — r/legaltech, r/fintech, r/consulting practitioner pain points
+3. **Reddit** — r/legaltech, r/fintech, r/consulting, r/sales, r/RevOps, r/AI_Agents practitioner pain points
 4. **Medium/Substack** — practitioners describing manual workflows that should be AI-assisted
+5. **Industry analyst reports** — Thomson Reuters Institute, BCG, McKinsey, IACPM, and similar sector-specific research on AI adoption gaps
+6. **Public skill marketplaces** — skills.sh, claudemarketplaces.com, agent37.com, skilldb.dev; used for novelty-check saturation and for spotting gaps between what's listed and what practitioners still describe doing manually
+
+See `.claude/rules/api-conventions.md` for search patterns and the marketplace-saturation scoring rule.
 
 ---
 

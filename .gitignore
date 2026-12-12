@@ -3,3 +3,6 @@ CLAUDE.local.md
 .env
 *.tmp
 logs/
+pipeline/worker.lock
+pipeline/PAUSED
+__pycache__/

@@ -1,54 +1,60 @@
 #!/bin/bash
-# Grimoire hourly heartbeat — runs the full pipeline cycle via Claude Code CLI.
-# Designed for unattended execution on an always-on machine (cron).
+# Grimoire pipeline heartbeat — cron-driven, single-shot per invocation.
+#
+# Fires hourly (see crontab). Each invocation runs one full autonomous
+# heartbeat cycle per CLAUDE.md's Autonomous Heartbeat Protocol: resume
+# from pipeline/state.json, research, ideate/design, test, and publish
+# at most one skill, then exit.
+#
+# Uses an flock advisory lock, same pattern as Iris's scripts/heartbeat.sh —
+# two overlapping claude workers writing pipeline/state.json and queue.md
+# concurrently can corrupt each other's in-flight edits.
+#
+# Kill switch: `touch pipeline/PAUSED` skips every run until removed.
 
-set -euo pipefail
+set -uo pipefail
 
-SKILLS_LAB="/home/xhasan/my-projects/skills-lab"
-LOG_DIR="$SKILLS_LAB/logs"
+GRIMOIRE="/home/xhasan/my-projects/grimoire"
+LOG_DIR="$GRIMOIRE/logs"
+LOCK_FILE="$GRIMOIRE/pipeline/worker.lock"
+PAUSE_FILE="$GRIMOIRE/pipeline/PAUSED"
 LOG_FILE="$LOG_DIR/heartbeat-$(date +%Y%m%d).log"
 CLAUDE="/home/xhasan/.local/bin/claude"
-LOCK_FILE="/tmp/grimoire-heartbeat.lock"
 
 log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG_FILE"; }
 
-# Prevent overlapping cycles
-if [ -f "$LOCK_FILE" ]; then
-    log "SKIP — previous cycle still running (lock: $LOCK_FILE)"
-    exit 0
-fi
-touch "$LOCK_FILE"
-trap 'rm -f "$LOCK_FILE"' EXIT
-
 mkdir -p "$LOG_DIR"
-
-# Rotate logs older than 30 days
 find "$LOG_DIR" -name "heartbeat-*.log" -mtime +30 -delete 2>/dev/null || true
 
-log "=== Grimoire heartbeat cycle starting ==="
+if [ -f "$PAUSE_FILE" ]; then
+    log "SKIP — pipeline/PAUSED present, pipeline is paused"
+    exit 0
+fi
 
-# Load env (token for gh CLI)
-source "$SKILLS_LAB/.env"
-export GITHUB_TOKEN
+exec 9>"$LOCK_FILE"
+if ! flock -n 9; then
+    log "SKIP — another heartbeat worker holds the lock"
+    exit 0
+fi
 
-cd "$SKILLS_LAB"
+cd "$GRIMOIRE" || { log "ERROR — cannot cd to $GRIMOIRE"; exit 1; }
 
-PROMPT="Run the Grimoire heartbeat cycle as defined in CLAUDE.md.
+log "Starting Grimoire heartbeat cycle"
 
-Steps:
-1. Read pipeline/state.json to identify current phase and resume from there
-2. Spawn the researcher subagent for Phase 2 (feedback check on Xeebs/grimoire GitHub)
-3. Spawn the researcher subagent for Phase 3 (web research — 3-5 new signals to pipeline/queue.md)
-4. Spawn the skill-designer subagent for Phase 4 (design skill from top unworked High signal)
-5. Spawn the quality-auditor subagent for Phase 5 (test the skill against both scenarios)
-6. If tests pass, spawn the publisher subagent for Phase 6 (commit, push, announce, notify)
-7. Write final state to pipeline/state.json
+PROMPT='Execute exactly one full Grimoire autonomous heartbeat cycle now, following CLAUDE.md exactly: read pipeline/state.json, resume from the recorded current_phase, and proceed through whichever of Feedback Check, Research, Ideate & Design, Test, and Publish are next due, spawning the dedicated subagents (researcher, skill-designer, quality-auditor, publisher) via the Agent tool exactly as CLAUDE.md specifies rather than doing that work yourself inline. Respect the Cycle Limit (at most one full skill published per cycle) and the Usage Limit Rules. If you approach a rate limit mid-cycle, write the current state to pipeline/state.json with rate_limit_hit true and exit cleanly rather than erroring. When the cycle is complete, or cleanly paused on a rate limit, stop — do not start a second cycle in this invocation.'
 
-Complete at most 1 full skill this cycle. Halt gracefully if rate-limited and write current state."
+"$CLAUDE" -p "$PROMPT" \
+    --permission-mode auto \
+    --permission-prompts none \
+    --output-format text \
+    >>"$LOG_FILE" 2>&1
+code=$?
 
-"$CLAUDE" \
-    --dangerously-skip-permissions \
-    -p "$PROMPT" \
-    2>&1 | tee -a "$LOG_FILE"
+if [ "$code" -eq 0 ]; then
+    log "Heartbeat cycle finished (exit 0)"
+else
+    log "ERROR — heartbeat cycle exited with code $code"
+fi
 
-log "=== Grimoire heartbeat cycle complete ==="
+flock -u 9
+exit 0

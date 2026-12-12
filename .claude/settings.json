@@ -10,9 +10,9 @@
       "Bash(ls:*)",
       "WebSearch(*)",
       "WebFetch(*)",
-      "Read(*)",
-      "Write(*)",
-      "Edit(*)"
+      "Read",
+      "Write",
+      "Edit"
     ],
     "deny": []
   }
