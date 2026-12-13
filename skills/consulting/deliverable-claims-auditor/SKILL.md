@@ -1,5 +1,5 @@
 ---
-name: verify-deliverable-claims
+name: deliverable-claims-auditor
 description: Checks every named-company claim, case study, statistic, and citation in a drafted consulting deliverable against the source material actually supplied, flags anything with no traceable match as "unverified — do not publish," and produces a verification log for QA sign-off before client delivery.
 industry: consulting
 role: Management Consultant / Thought-Leadership Author / Engagement QA Reviewer

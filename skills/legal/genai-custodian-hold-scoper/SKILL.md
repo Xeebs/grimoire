@@ -1,5 +1,5 @@
 ---
-name: scope-ai-custodian-hold
+name: genai-custodian-hold-scoper
 description: Drafts a litigation hold notice that explicitly scopes generative-AI tools, prompts, outputs, and chat logs as a custodian data category, and classifies each custodian-tool pairing's work-product/discoverability likelihood under the active 2026 case-law split, for in-house counsel and litigation associates issuing a hold.
 industry: legal
 role: In-House Counsel / Litigation Associate (litigation hold issuance and scoping)

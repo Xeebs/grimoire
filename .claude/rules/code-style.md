@@ -52,5 +52,6 @@ The prompt template must tell the model explicitly to flag gaps/low-confidence i
 
 ## Naming Conventions
 
-- Skill directory: `{verb}-{noun}` in kebab-case (e.g. `extract-covenants`, `draft-engagement-letter`)
+- Skill directory: a kebab-case noun phrase that names the artifact or role the skill performs, ending in a concrete agent/object noun — `{qualified-object}-{agent-noun}` (e.g. `covenant-threshold-extractor`, `engagement-letter-drafter`, `deliverable-claims-auditor`, `mra-remediation-response-drafter`) — not a bare `{verb}-{noun}` command (avoid `extract-covenants`, `draft-engagement-letter`). The agent noun varies by what the skill actually does: `-drafter`, `-auditor`, `-mapper`, `-generator`, `-scorer`, `-builder`, `-extractor`, `-scoper`, `-synthesizer`, `-coordinator`, and similar are all fine; don't force-fit one that misdescribes the skill.
 - No generic names: `summarize`, `analyze`, `review` alone are not acceptable — must qualify the object
+- README.md's display title (`# {Skill Name}`) may use a more readable Title Case variant of the same name (e.g. `# MRA Remediation Response Drafter`) — keep it recognizably the same name, just cased for reading, not a different name

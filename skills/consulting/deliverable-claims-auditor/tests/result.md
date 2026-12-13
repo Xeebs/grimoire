@@ -1,4 +1,4 @@
-# Test Result — verify-deliverable-claims
+# Test Result — deliverable-claims-auditor
 
 **Date**: 2026-12-13
 **Method**: SKILL.md instructions applied directly to each scenario's Input (draft + source material); resulting verification log evaluated against every Expected Output Criterion in the scenario file.

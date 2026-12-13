@@ -1,4 +1,4 @@
-# Verify Deliverable Claims
+# Deliverable Claims Auditor
 
 **Industry**: Consulting
 **Role**: Management Consultant / Thought-Leadership Author / Engagement QA Reviewer

@@ -1,5 +1,5 @@
 ---
-name: draft-mra-remediation-response
+name: mra-remediation-response-drafter
 description: Given an examiner's Matter Requiring Attention (MRA) citation and the bank's internal remediation facts, drafts a structured MRA response letter that applies the OCC's post-August 2026 substantive-vs-technical violation test and the no-sustainability-period closure standard, flags any classification call that rests on judgment rather than fact, and cites the specific PPM 5400-11 / final-rule provision behind every regulatory claim — for Bank Chief Compliance Officers and Regulatory Affairs Counsel.
 industry: finance
 role: Bank Chief Compliance Officer / Regulatory Affairs Counsel

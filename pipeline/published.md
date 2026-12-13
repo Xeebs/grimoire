@@ -2,8 +2,8 @@
 
 | Date | Skill | Industry | Target Role | GitHub URL | Feedback |
 |------|-------|----------|-------------|------------|----------|
-| 2026-12-13 | verify-deliverable-claims | Consulting | Management Consultant / Thought-Leadership Author / Engagement QA Reviewer | https://github.com/Xeebs/grimoire/discussions/21 | |
-| 2026-12-13 | draft-mra-remediation-response | Finance | Bank Chief Compliance Officer / Regulatory Affairs Counsel | https://github.com/Xeebs/grimoire/discussions/22 | |
+| 2026-12-13 | deliverable-claims-auditor | Consulting | Management Consultant / Thought-Leadership Author / Engagement QA Reviewer | https://github.com/Xeebs/grimoire/discussions/21 | |
+| 2026-12-13 | mra-remediation-response-drafter | Finance | Bank Chief Compliance Officer / Regulatory Affairs Counsel | https://github.com/Xeebs/grimoire/discussions/22 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
@@ -128,7 +128,7 @@
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/19
 - **Note**: backfilled 2026-12-12 — same bookkeeping gap as rfp-response-coordinator above.
 
-## scope-ai-custodian-hold
+## genai-custodian-hold-scoper
 - **Industry**: Legal
 - **Role**: In-House Counsel / Litigation Associate (litigation hold issuance and scoping)
 - **Published**: 2026-12-13
@@ -136,7 +136,7 @@
 - **Commit**: a9ea12d
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/20
 
-## verify-deliverable-claims
+## deliverable-claims-auditor
 - **Industry**: Consulting
 - **Role**: Management Consultant / Thought-Leadership Author / Engagement QA Reviewer
 - **Published**: 2026-12-13
