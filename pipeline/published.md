@@ -3,6 +3,7 @@
 | Date | Skill | Industry | Target Role | GitHub URL | Feedback |
 |------|-------|----------|-------------|------------|----------|
 | 2026-12-13 | verify-deliverable-claims | Consulting | Management Consultant / Thought-Leadership Author / Engagement QA Reviewer | https://github.com/Xeebs/grimoire/discussions/21 | |
+| 2026-12-13 | draft-mra-remediation-response | Finance | Bank Chief Compliance Officer / Regulatory Affairs Counsel | https://github.com/Xeebs/grimoire/discussions/22 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader

@@ -228,7 +228,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Post-2026-Rule MRA Remediation Response Letter Drafter
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: High
 - **Source**: https://www.occ.gov/news-issuances/news-releases/2026/ppm-5400-11.pdf ; https://occ.gov/news-issuances/bulletins/2026/bulletin-2026-41.html ; https://www.morganlewis.com/pubs/2026/10/occ-fdic-implement-significant-policy-changes-covering-mras-and-unsafe-or-unsound-practices ; https://www.federalregister.gov/documents/2026/09/01/2026-17823/unsafe-or-unsound-practices-matters-requiring-attention
 - **Industry**: Finance
@@ -260,4 +260,40 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Workflow step**: After an expert call is transcribed, a compliance-facing reviewer must read the full transcript to find segments that may contain material non-public information (unreleased financials, pending deals, internal product timing, non-public customer metrics) before any excerpt is synthesized into a research note or shared. GLG and AlphaSense describe this as a human-run review team; Proskauer notes that AI transcription turns ephemeral calls into permanent records. No public skill performs this flagging step as a documented pre-synthesis gate.
 - **Proposed skill**: Given an expert call transcript and the expert's disclosed affiliation and employer-restriction list, scan each speaker turn for MNPI indicators (non-public financial figures, undisclosed deal or M&A references, unreleased product or timing details, internal headcount or customer data), mark each hit as `[NEEDS REVIEW: possible MNPI - line N]` with the quoted segment, produce a synthesis-safe excerpt set with flagged segments removed and logged, and output a compliance hold log. The skill must state explicitly that it is a triage aid and does not make a legal MNPI determination
 - **Novelty rationale**: Checked skills.sh, claudskills.com, and claudepluginhub. Redaction skills exist (Podium call-transcript pipeline, Fireflies data-handling) but target PII, not MNPI, and none provides a hold log or affiliation-aware triage. The only MNPI-aware tooling found is vendor-run compliance review (AlphaSense, GLG), so a skill that applies the same triage pattern to a single transcript is not saturated
+- **Added**: 2026-12-13
+
+## Signal: SDR-to-AE Handoff Packet Completeness Check Against Qualification Criteria
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.default.com/post/how-to-automate-the-sdr-to-ae-handoff-process
+- **Industry**: Technology
+- **Role**: SDR Manager / RevOps Manager
+- **Workflow step**: Assembling and validating the SDR-to-AE handoff packet (trigger, ownership-transfer moment, required qualification fields, call notes) and confirming each required field is populated against the team's written definition of "qualified" before the AE accepts the meeting. Vendor guidance (Default, Rework, Apollo, Boomi) says notes are often written after the meeting is booked, and that automation "just speeds up bad meetings" when the definition of qualified varies by SDR.
+- **Proposed skill**: Given an SDR call transcript, CRM activity export, and the team's qualification rubric, draft the handoff packet, mark each required field as populated, inferred, or missing with `[NEEDS REVIEW]` flags, cite the transcript timestamp or CRM record for each value, and output an accept/return recommendation for the AE.
+- **Novelty rationale**: Saturation check: searched skills.sh and claudemarketplaces.com for SDR/AE handoff skills. The only close match is a generic RevOps lifecycle skill (coreyhaines31/marketingskills/revops, mirrored on skills.sh, claudemarketplaces, claudepluginhub) that assigns SQL and Opportunity stages to roles and mentions handoff SLAs, but does not draft a packet or validate required fields against a rubric. No dedicated SDR-to-AE handoff packet skill was found on any searched marketplace. Vendor products (Apollo, Boomi, Default, Taskade) address this as workflow automation, not as a citable field-level validation. Not saturated. Evidence is vendor-sourced; a practitioner-level corroboration would raise this to High.
+- **Added**: 2026-12-13
+
+## Signal: AI-Use Verification Log for Client-Facing Legal Work Product
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.thomsonreuters.com/en/institute/future-of-professionals-2026/report
+- **Industry**: Legal
+- **Role**: Litigation Associate / Practice Group Knowledge Manager
+- **Workflow step**: Before a brief, memo, or discovery response leaves the firm, recording which statements were AI-drafted, which authorities or record cites were independently checked, and who approved them. The Thomson Reuters 2026 Future of Professionals findings report that 47% of professionals hold responsibility for AI-assisted work while about two in five lack professional-grade systems to support it, and that a third of lawyers, accountants and compliance staff use unapproved AI tools.
+- **Proposed skill**: Given a draft legal work product and its source list, produce a verification log that lists each AI-drafted assertion with its cited authority or record section, marks any citation not matched to a supplied source as `[NEEDS REVIEW: unverified citation]`, and emits a reviewer sign-off block without asserting verification that was not performed.
+- **Novelty rationale**: Saturation check: skills.sh and claudemarketplaces.com returned citation-checking and brief-review skills, but none that produce a per-assertion verification log with a reviewer sign-off block for matter-file retention. The step is governance-oriented rather than drafting-oriented, and the existing published legal skills cover drafting and extraction, not verification records. Caveat: the source is a vendor report that sells the remedy (Fiduciary Grade AI), so this is scored Medium pending a second independent source on the accountability gap.
+- **Added**: 2026-12-13
+
+## Signal: Capital Call Notice Tie-Out to Administrator Ledger and LPA Pro-Rata Shares
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.v7labs.com/blog/portfolio-reconciliation
+- **Industry**: Finance
+- **Role**: Fund Controller / Fund Accountant (Private Equity or Private Credit)
+- **Workflow step**: Tying each LP's capital call notice amount, pro-rata share, and due date to the fund administrator's ledger and the LPA allocation terms before notices are issued. V7 Labs describes a separate document-layer check that verifies figures in call notices and LP statements match administrator records, and Broadridge notes that manual entry errors scale with volume.
+- **Proposed skill**: Given a capital call schedule, the LPA allocation and side-letter terms, and the administrator's investor ledger export, compare each LP line item, flag variances above a stated tolerance as `[NEEDS REVIEW]` with the LPA section or side-letter clause that governs the difference, and never resolve a variance by assumption.
+- **Novelty rationale**: Saturation check: skills.sh and claudemarketplaces.com return capital call notice drafting skills (claudskills.com "Capital Call Notice", "Managing Capital Call Processes") and waterfall calculators, plus a general reconciliation skill (anthropics/knowledge-work-plugins). None of the listings found performs an LP-by-LP tie-out of notice amounts against administrator ledger data and LPA pro-rata terms with variance flagging. Drafting is saturated; the tie-out step is not. Commercial vendors (Carta, Allvue, Next Matter) address the step as proprietary software, which supports demand but not a free skill equivalent. Scored Medium: no independent practitioner account of the failure was found.
 - **Added**: 2026-12-13
