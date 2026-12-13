@@ -191,7 +191,8 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: GenAI-Interaction Litigation Hold Scoping Memo
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
+- **Design-attempts**: 3
 - **Strength**: High
 - **Source**: https://www.gibsondunn.com/wp-content/uploads/2026/03/Cox-Your-AI-Prompts-Arent-Thinking.-Theyre-Documents-the-Other-Side-Will-Ask-For.-Corporate-Counsel-3.6.26.pdf ; https://www.reedsmith.com/our-insights/blogs/drug-and-device-law/46576/guest-post--think-before-you-prompt-what-recent-case-law-tells-us-about-privilege-work-product-and-your-ai-interactions/ ; https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2026/12/ai-communications-in-litigation-is-your-document-hold-ready.html
 - **Industry**: Legal

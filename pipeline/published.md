@@ -125,3 +125,11 @@
 - **Commit**: 6282201
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/19
 - **Note**: backfilled 2026-12-12 — same bookkeeping gap as rfp-response-coordinator above.
+
+## scope-ai-custodian-hold
+- **Industry**: Legal
+- **Role**: In-House Counsel / Litigation Associate (litigation hold issuance and scoping)
+- **Published**: 2026-12-13
+- **Source signal**: GenAI-Interaction Litigation Hold Scoping Memo (pipeline/queue.md)
+- **Commit**: a9ea12d
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/20
