@@ -216,14 +216,14 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: CECL Qualitative Overlay (Q-Factor) Documentation Narrative Drafter
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
 - **Source**: https://www.claconnect.com/en/resources/blogs/financial-services/cecl-in-a-volatile-rate-environment-critical-governance-considerations ; https://www.pcbb.com/bid/2026-06-23-cecl-turning-interest-rate-volatility-into-a-governance-check ; https://www.abrigo.com/blog/document-defend-cecl-qualitative-factors/
 - **Industry**: Finance
 - **Role**: Bank Credit/Allowance Analyst (CECL) / ALLL Committee Support
 - **Workflow step**: After the quantitative CECL model output is produced, analysts must manually document and defend each qualitative factor ("Q-factor") overlay adjustment — writing the narrative that ties each adjustment to a specific economic/portfolio driver and forecast — because, per 2026 practitioner commentary, this documentation "continues to drive exam and audit findings," with common gaps being narrative-only support that doesn't unpack the "why" behind the number or reconcile to the forecast actually used
 - **Proposed skill**: Given a bank's quantitative CECL model output, a list of proposed qualitative factor adjustments, and the supporting economic/portfolio data cited for each, draft an examiner-ready Q-factor narrative for each adjustment that states the specific driver, ties the adjustment magnitude to the cited data (flagging any adjustment where the stated rationale doesn't support the magnitude), and compiles a documentation package addressing the gaps regulators and auditors flag most (narrative-only support, forecast mismatch, undocumented magnitude rationale)
-- **Novelty rationale**: Checked skills.sh, claudemarketplaces.com, and skilldb.dev for CECL/qualitative-overlay skills and found none; the only tooling identified is vendor software (Abrigo) assisting with evidence compilation inside a paid platform, not an accessible single-task skill — this is a narrow bank-regulatory-accounting documentation step distinct from the already-published loan-covenant-compliance-spreader (covenant compliance, not allowance methodology) and commercial-credit-memo-narrative-drafter (deal-level underwriting narrative, not portfolio-level CECL Q-factor documentation)
+- **Novelty rationale**: Re-checked skills.sh, claudemarketplaces.com, agent37.com, and skilldb.dev (2026-12-13). Found two loosely-related listings — skills.sh's "credit-risk-assessment" (open-gitagent/enterprise-skills) and claudskills.com's "Managing Loan Loss Provisioning" — both broader end-to-end CECL/ACL estimation skills (segmentation, model methodology, macro forecast integration, aggregation) where Q-factors are one step producing a "Qualitative Factor Matrix" (direction/bps/rationale) plus a single whole-allowance provision narrative. Neither drafts a per-adjustment, examiner-ready narrative that reconciles the forecast horizon cited in each Q-factor to the one the quantitative model actually used, or flags magnitude-vs-rationale mismatches and double-counting against the model's own inputs — the specific exam/audit gap this skill targets. Fewer than 3 close matches found; differentiation is the narrow per-factor narrative + forecast/magnitude/double-counting audit, not broader ACL estimation. Also distinct from the published loan-covenant-compliance-spreader (covenant compliance, not allowance methodology) and commercial-credit-memo-narrative-drafter (deal-level underwriting narrative, not portfolio-level CECL Q-factor documentation)
 - **Added**: 2026-12-12
 
 ## Signal: Post-2026-Rule MRA Remediation Response Letter Drafter
@@ -296,4 +296,52 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Workflow step**: Tying each LP's capital call notice amount, pro-rata share, and due date to the fund administrator's ledger and the LPA allocation terms before notices are issued. V7 Labs describes a separate document-layer check that verifies figures in call notices and LP statements match administrator records, and Broadridge notes that manual entry errors scale with volume.
 - **Proposed skill**: Given a capital call schedule, the LPA allocation and side-letter terms, and the administrator's investor ledger export, compare each LP line item, flag variances above a stated tolerance as `[NEEDS REVIEW]` with the LPA section or side-letter clause that governs the difference, and never resolve a variance by assumption.
 - **Novelty rationale**: Saturation check: skills.sh and claudemarketplaces.com return capital call notice drafting skills (claudskills.com "Capital Call Notice", "Managing Capital Call Processes") and waterfall calculators, plus a general reconciliation skill (anthropics/knowledge-work-plugins). None of the listings found performs an LP-by-LP tie-out of notice amounts against administrator ledger data and LPA pro-rata terms with variance flagging. Drafting is saturated; the tie-out step is not. Commercial vendors (Carta, Allvue, Next Matter) address the step as proprietary software, which supports demand but not a free skill equivalent. Scored Medium: no independent practitioner account of the failure was found.
+- **Added**: 2026-12-13
+
+## Signal: Sales Commission Statement Tie-Out to Plan Version in Effect at Close
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.quotapath.com/blog/commission-cost-finance/
+- **Industry**: Technology
+- **Role**: Sales Compensation Analyst / RevOps Manager
+- **Workflow step**: Validating each rep's monthly commission statement line by line against the comp plan version in effect on each deal's close date, including split-credit allocations, commissionable-status flags, and deals closed in the CRM but not yet commissionable. Practitioners report a single rep dispute costing 2–10 hours across Finance, RevOps, payroll, and the manager, with a typical trace going rep to manager to RevOps to spreadsheet, taking about two days.
+- **Proposed skill**: Given a commission plan document with version effective dates, a CRM closed-won export with split-credit fields, and the commission statement for one rep or period, recompute each deal's credit against the plan version in force at close date, mark each line as matched, variance, or unresolvable with `[NEEDS REVIEW]` and the plan clause cited, and draft the dispute-response explanation for the rep.
+- **Novelty rationale**: Commission platforms (CaptivateIQ, Everstage, Fullcast) market this as software, not as a portable reasoning skill. Existing GTM skills cover handoffs and battlecards, not comp-statement audit. The plan-version-at-close-date logic and clause-cited dispute drafting are the specific undercovered moves.
+- **Added**: 2026-12-13
+
+## Signal: Portfolio Company KPI Definition Normalization and GL Tie-Out for LP Reporting
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.getaleph.com/blog/private-equity-ai-building-blocks
+- **Industry**: Finance
+- **Role**: Private Equity Fund Controller / Portfolio Finance Associate
+- **Workflow step**: Before the quarterly LP reporting package is finalized, tying each portfolio company's submitted KPI pack (ARR, net revenue retention, EBITDA add-backs, headcount) to its general ledger and checking whether the same metric is calculated differently across portcos ("KPI drift"). Vendors and practitioners describe this tie-out breaking even when headline numbers look close, because definitions diverge by company.
+- **Proposed skill**: Given each portfolio company's KPI pack, its GL trial balance or revenue schedule, and the fund's standard KPI definitions, recompute each KPI under the fund definition, flag every metric whose company-calculated value differs from the fund-definition value with `[NEEDS REVIEW]` and the definitional gap named, and output a tie-out schedule suitable for the LP package.
+- **Novelty rationale**: Published PE skills cover CIM extraction, QoE, and capital calls, but not multi-company KPI definition normalization against the GL. The drift-detection step is the undercovered move; generic KPI dashboards do not reconcile to the ledger.
+- **Added**: 2026-12-13
+
+## Signal: Bank Statement Extraction Integrity Check Before Reconciliation
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://publicaccountant.com.au/features/ai-accounting-future-accuracy-challenge/
+- **Industry**: Finance
+- **Role**: Staff Accountant / Bank Reconciliation Specialist
+- **Workflow step**: After an AI tool converts a bank statement PDF into rows for reconciliation, checking that no rows were dropped, digits were not transposed, and debit/credit signs (including minus signs) were preserved. A tested model produced dropped rows, transposed digits, and missing minus signs, and the failure was silent because the output still looked like a valid table.
+- **Proposed skill**: Given a bank statement PDF or extracted table and the statement's stated opening balance, closing balance, and transaction count, verify the extraction by recomputing the running balance row by row and comparing row count and totals to the stated figures, flagging each row whose sign, amount, or date cannot be confirmed as `[NEEDS REVIEW]` with the page and line reference, and never auto-correcting a row silently.
+- **Novelty rationale**: Bank reconciliation is a crowded use case, but the extraction-integrity gate (running-balance recompute and sign preservation before matching) is a separate, verifiable step that generic reconciliation prompts skip. Finance reconciliation plugins assume clean input rows.
+- **Added**: 2026-12-13
+
+## Signal: CRM Write-Back Gate for AI-Generated Call Summaries
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://oliv.ai/blog/ai-crm-trust-governance-risk-revops-evaluation
+- **Industry**: Technology
+- **Role**: Account Executive / Sales Operations Manager
+- **Workflow step**: Deciding which fields from an AI call summary may be written to the CRM after a discovery or renewal call: next-step owner, close date, deal stage, and deal value. Vendors and practitioners report AI action items inventing firm dates from hedged language and misattributing owners, and a misheard quarter producing a wrong close date that the rep never caught.
+- **Proposed skill**: Given a call transcript and the CRM field schema, propose each candidate field update with its supporting transcript timestamp and a confidence rating, route stage changes, close-date changes, and value changes to a review queue with `[NEEDS REVIEW]` markers, and block auto-write for any field where the transcript lacks an explicit, attributable statement.
+- **Novelty rationale**: Call-summary tools are a product category, and summary skills are common, but a field-level write-back gate that separates explicit from hedged statements and cites timestamps before CRM mutation is not a standard prompt. It is distinct from the SDR-to-AE handoff completeness check already queued, which validates a packet rather than gating CRM writes.
 - **Added**: 2026-12-13

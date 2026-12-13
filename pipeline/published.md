@@ -4,6 +4,7 @@
 |------|-------|----------|-------------|------------|----------|
 | 2026-12-13 | deliverable-claims-auditor | Consulting | Management Consultant / Thought-Leadership Author / Engagement QA Reviewer | https://github.com/Xeebs/grimoire/discussions/21 | |
 | 2026-12-13 | mra-remediation-response-drafter | Finance | Bank Chief Compliance Officer / Regulatory Affairs Counsel | https://github.com/Xeebs/grimoire/discussions/22 | |
+| 2026-12-13 | cecl-qualitative-overlay-narrative-drafter | Finance | Bank Credit/Allowance Analyst (CECL) / ALLL Committee Support | https://github.com/Xeebs/grimoire/discussions/23 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
@@ -143,3 +144,11 @@
 - **Source signal**: Pre-Publication Case-Study and Citation Verification Gate for Consulting Deliverables (pipeline/queue.md)
 - **Commit**: 4efb4b8
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/21
+
+## cecl-qualitative-overlay-narrative-drafter
+- **Industry**: Finance
+- **Role**: Bank Credit/Allowance Analyst (CECL) / ALLL Committee Support
+- **Published**: 2026-12-13
+- **Source signal**: CECL Qualitative Overlay (Q-Factor) Documentation Narrative Drafter (pipeline/queue.md)
+- **Commit**: ff63f8a
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/23

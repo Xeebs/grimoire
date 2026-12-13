@@ -2,10 +2,10 @@
   "current_phase": "FEEDBACK_CHECK",
   "active_skill": null,
   "active_industry": null,
-  "last_cycle": "2026-12-13T21:00:00Z",
-  "last_research": "2026-12-13T13:16:41Z",
-  "last_publish": "2026-12-13T16:17:50Z",
-  "cycle_count": 17,
+  "last_cycle": "2026-12-13T22:17:55Z",
+  "last_research": "2026-12-13T18:05:00Z",
+  "last_publish": "2026-12-13T22:17:55Z",
+  "cycle_count": 18,
   "rate_limit_hit": false,
-  "notes": "Phase 6 (Publish) complete -- publisher subagent re-verified the final quality gate for 'mra-remediation-response-drafter' (PASS, 7/7 on both scenarios, all 6 Quality Bar criteria met). Found and fixed one factual error before publishing: the skill cited 'FDIC FIL-53-2026' for the MRBA-to-MRA implementing letter, but FDIC's own August 2026 FIL list shows FIL-53-2026 is the unrelated 'Interim Final Rule on Reciprocal Deposits' -- corrected to the actual implementing letter, FIL-54-2026 ('Implementation of the Final Rule on Unsafe or Unsound Practices; Matters Requiring Attention', Aug. 27, 2026), across SKILL.md, README.md, tests/scenario-2.md, and tests/result.md. PPM 5400-11 (Aug. 27, 2026) and the OCC/FDIC joint final rule (effective Nov. 2, 2026) were independently confirmed against primary Federal Register / occ.gov sources and needed no correction. Committed (a7b4e88) and pushed to origin main, GitHub Discussion created in Announcements (https://github.com/Xeebs/grimoire/discussions/22), push notification sent, pipeline/published.md and pipeline/queue.md (signal now PUBLISHED) updated. current_phase reset to FEEDBACK_CHECK for the next heartbeat firing."
+  "notes": "Phase 6 (Publish) complete -- publisher subagent ran the final quality gate on skills/finance/cecl-qualitative-overlay-narrative-drafter against the quality-auditor's 4 non-blocking polish items. All 4 addressed in SKILL.md and README.md before publish: (1) tightened the narrative-only trigger in Step 4/Auditability so a citation to the qualitative note or memo itself no longer satisfies the metric-cited bar; (2) added a rule that a policy/procedural driver citing only a memo (no measured outcome) is flagged narrative-only, same as any other factor; (3) extended the source-citation requirement to the Section II baseline/overlay reconciliation figures (Step 6, Output Format, Auditability block); (4) added a full Output Template section to README.md mirroring SKILL.md's Output Format, so the portable prompt produces the same package structure. Committed (ff63f8a) and pushed to Xeebs/grimoire main. GitHub Discussion announcement created in Announcements category: https://github.com/Xeebs/grimoire/discussions/23. Logged to pipeline/published.md. Signal marked PUBLISHED in pipeline/queue.md. current_phase advanced to FEEDBACK_CHECK for the next heartbeat firing."
 }
