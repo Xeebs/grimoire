@@ -204,7 +204,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Pre-Publication Case-Study and Citation Verification Gate for Consulting Deliverables
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: High
 - **Source**: https://oecd.ai/en/incidents/2026-06-12-b883 ; https://www.emarketer.com/content/ai-hallucinations-spark-trust-crisis-consulting-firms ; https://www.theregister.com/ai-and-ml/2026/06/12/kpmgs-ai-report-turns-into-a-demo-of-ai-hallucinations/5255029 ; https://gptzero.me/news/investigations-kpmg/
 - **Industry**: Consulting
@@ -237,3 +237,27 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given an examiner's MRA citation (or draft finding) and the bank's internal remediation facts, draft a structured MRA response letter that (a) assesses and states whether the underlying issue meets the new "substantive violation" threshold (nature, duration, frequency, severity) where a legal-violation MRA is at issue, (b) lays out a remediation plan and timeline meeting the no-sustainability-period closure standard, (c) identifies the validation evidence needed to support closure, and (d) flags ambiguous classification calls for compliance-officer judgment rather than asserting them outright
 - **Novelty rationale**: Checked skills.sh, claudemarketplaces.com, and skilldb.dev for "MRA response," "matters requiring attention," and "exam response" skills and found zero listings; this is a regulatory-process skill tied to a rule change that took effect within the last quarter (final rule Aug 27, 2026, effective Nov 2, 2026), so no generic prompt or existing public skill has caught up to the new standard yet — distinct from the already-published regulatory-change-client-impact-memo (which maps new regulation to a law firm's external client impact, not a bank's own first-person examiner response)
 - **Added**: 2026-12-12
+
+## Signal: Salesforce Opportunity-to-Invoice Reconciliation for Ramped and Discounted Deals
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.outreach.ai/resources/blog/hidden-cost-disconnected-revenue-systems ; https://www.definite.app/blog/startup-revops-analytics ; https://getlago.com/blog/ai-for-revops
+- **Industry**: Technology
+- **Role**: RevOps Manager / Sales Finance Analyst
+- **Workflow step**: Each month, reconciling Salesforce closed-won opportunity values against billing-system invoices where deals include ramp schedules, multi-year discounts, and credits. The CRM shows one contract value while billing invoices a different amount, and the RevOps manager manually acts as the join between the two systems, normalizing metric definitions (ARR vs. booked vs. invoiced) before the number can be trusted. Vendor sources (Outreach, Definite, Lago) describe the gap; they do not provide a working reconciliation procedure.
+- **Proposed skill**: Given a Salesforce opportunity/order export and a billing-system invoice or subscription export, join records on a stated key (account plus contract ID), decompose each deal into its ramp periods, discount and credit lines, flag every opportunity where contracted and invoiced values diverge with the variance attributed to a specific cause (ramp timing, discount not applied, credit, unbilled line), and label any unmatched record or inferred join as `[NEEDS REVIEW]` rather than forcing a match
+- **Novelty rationale**: Checked skills.sh, claudemarketplaces.com, and claudeskills.info. The Stripe Revenue Reconciliation Agent reconciles Stripe charges, refunds, and payouts only, with no Salesforce side. agreement-reconciliation compares a PSA against Xero/QuickBooks, not CRM opportunities. Deal-desk skills (alirezarezvani, ooligo) operate pre-signature on quote pricing and do not reconcile post-sale invoices. No listing joins Salesforce opportunities to invoices with ramp and credit normalization, so the step is not saturated
+- **Added**: 2026-12-13
+
+## Signal: Expert Network Call Transcript MNPI Screening Before Synthesis
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.alpha-sense.com/blog/product/expert-insights-compliance ; https://glg.com/how-we-help/transcript-compliance ; https://www.proskauer.com/insights/get-pdf/29155
+- **Industry**: Finance
+- **Role**: Investment Research Associate / Expert Network Analyst (with compliance review)
+- **Workflow step**: After an expert call is transcribed, a compliance-facing reviewer must read the full transcript to find segments that may contain material non-public information (unreleased financials, pending deals, internal product timing, non-public customer metrics) before any excerpt is synthesized into a research note or shared. GLG and AlphaSense describe this as a human-run review team; Proskauer notes that AI transcription turns ephemeral calls into permanent records. No public skill performs this flagging step as a documented pre-synthesis gate.
+- **Proposed skill**: Given an expert call transcript and the expert's disclosed affiliation and employer-restriction list, scan each speaker turn for MNPI indicators (non-public financial figures, undisclosed deal or M&A references, unreleased product or timing details, internal headcount or customer data), mark each hit as `[NEEDS REVIEW: possible MNPI - line N]` with the quoted segment, produce a synthesis-safe excerpt set with flagged segments removed and logged, and output a compliance hold log. The skill must state explicitly that it is a triage aid and does not make a legal MNPI determination
+- **Novelty rationale**: Checked skills.sh, claudskills.com, and claudepluginhub. Redaction skills exist (Podium call-transcript pipeline, Fireflies data-handling) but target PII, not MNPI, and none provides a hold log or affiliation-aware triage. The only MNPI-aware tooling found is vendor-run compliance review (AlphaSense, GLG), so a skill that applies the same triage pattern to a single transcript is not saturated
+- **Added**: 2026-12-13

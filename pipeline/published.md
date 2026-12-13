@@ -2,6 +2,7 @@
 
 | Date | Skill | Industry | Target Role | GitHub URL | Feedback |
 |------|-------|----------|-------------|------------|----------|
+| 2026-12-13 | verify-deliverable-claims | Consulting | Management Consultant / Thought-Leadership Author / Engagement QA Reviewer | https://github.com/Xeebs/grimoire/discussions/21 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
@@ -133,3 +134,11 @@
 - **Source signal**: GenAI-Interaction Litigation Hold Scoping Memo (pipeline/queue.md)
 - **Commit**: a9ea12d
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/20
+
+## verify-deliverable-claims
+- **Industry**: Consulting
+- **Role**: Management Consultant / Thought-Leadership Author / Engagement QA Reviewer
+- **Published**: 2026-12-13
+- **Source signal**: Pre-Publication Case-Study and Citation Verification Gate for Consulting Deliverables (pipeline/queue.md)
+- **Commit**: 4efb4b8
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/21
