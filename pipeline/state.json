@@ -1,11 +1,11 @@
 {
-  "current_phase": "FEEDBACK_CHECK",
-  "active_skill": null,
-  "active_industry": null,
-  "last_cycle": "2026-12-14T02:20:00Z",
-  "last_research": "2026-12-13T23:45:00Z",
+  "current_phase": "IDEATE",
+  "active_skill": "skills/finance/expert-call-mnpi-screener",
+  "active_industry": "finance",
+  "last_cycle": "2026-12-14T08:00:00Z",
+  "last_research": "2026-12-14T10:05:00Z",
   "last_publish": "2026-12-14T02:20:00Z",
   "cycle_count": 19,
   "rate_limit_hit": false,
-  "notes": "Phase 6 (Publish) ran for 'opportunity-invoice-reconciler' (technology), signal 'Salesforce Opportunity-to-Invoice Reconciliation for Ramped and Discounted Deals'. Auth confirmed as Xeebs via `gh auth status`. Final quality gate re-verified: SKILL.md, README.md, both test scenario files present; tests/result.md shows 'Test attempt 3 (2026-12-14): PASS' with 9/9 criteria on both scenarios and both Auditability checks passing. Committed (ae4becb) and pushed to Xeebs/grimoire main. Created GitHub Discussion in Announcements category via GraphQL createDiscussion mutation (gh CLI has no native `gh discussion create` subcommand in this environment) with the full README.md body: https://github.com/Xeebs/grimoire/discussions/24. Logged to pipeline/published.md and marked the queue.md signal status PUBLISHED. Push notification step COULD NOT BE COMPLETED: no push-notification mechanism (ntfy/pushover/webhook/notify-send) is configured or available in this environment -- flagged for a human to wire up or for the orchestrator to handle via another channel. All other bookkeeping steps verified complete. current_phase advanced to FEEDBACK_CHECK for the next heartbeat firing."
+  "notes": "Phase 5 (Test) ran for 'expert-call-mnpi-screener' (finance), signal 'Expert Network Call Transcript MNPI Screening Before Synthesis'. Spawned the quality-auditor subagent once against both test scenarios. Verdict: FAIL (attempt 1 of 3). Scenario 1 passed every criterion. Scenario 2 failed: the skill's default restriction heuristic (expert's employer + named competitors only) does not flag a steering-committee KOL's disclosures about the trial sponsor, since no explicit restriction list named it. Full report at skills/finance/expert-call-mnpi-screener/tests/result.md. Recorded design-attempt 1 of 3 on the signal's queue.md entry with the failure note and required fix (extend default heuristic to cover sponsors/committees the expert advises, not just employer/competitors); status set to TESTING. Since attempts (1) < 3 max, current_phase set back to IDEATE so the next heartbeat firing re-spawns the skill-designer with these failure notes attached -- skill-designer was NOT re-spawned in this invocation."
 }
