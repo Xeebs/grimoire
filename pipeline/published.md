@@ -5,6 +5,7 @@
 | 2026-12-13 | deliverable-claims-auditor | Consulting | Management Consultant / Thought-Leadership Author / Engagement QA Reviewer | https://github.com/Xeebs/grimoire/discussions/21 | |
 | 2026-12-13 | mra-remediation-response-drafter | Finance | Bank Chief Compliance Officer / Regulatory Affairs Counsel | https://github.com/Xeebs/grimoire/discussions/22 | |
 | 2026-12-13 | cecl-qualitative-overlay-narrative-drafter | Finance | Bank Credit/Allowance Analyst (CECL) / ALLL Committee Support | https://github.com/Xeebs/grimoire/discussions/23 | |
+| 2026-12-14 | opportunity-invoice-reconciler | Technology | RevOps Manager / Sales Finance Analyst | https://github.com/Xeebs/grimoire/discussions/24 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
