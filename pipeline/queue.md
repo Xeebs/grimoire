@@ -345,3 +345,39 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given a call transcript and the CRM field schema, propose each candidate field update with its supporting transcript timestamp and a confidence rating, route stage changes, close-date changes, and value changes to a review queue with `[NEEDS REVIEW]` markers, and block auto-write for any field where the transcript lacks an explicit, attributable statement.
 - **Novelty rationale**: Call-summary tools are a product category, and summary skills are common, but a field-level write-back gate that separates explicit from hedged statements and cites timestamps before CRM mutation is not a standard prompt. It is distinct from the SDR-to-AE handoff completeness check already queued, which validates a packet rather than gating CRM writes.
 - **Added**: 2026-12-13
+
+## Signal: Non-Standard Deal Exception Packet Assembly for Deal Desk Approval
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://dealhub.io/blog/revenue-operations/beyond-ai-experimentation-how-revops-is-turning-ai-into-governed-revenue-execution/
+- **Industry**: Technology
+- **Role**: Deal Desk Manager / RevOps Manager
+- **Workflow step**: Assembling the exception packet for a non-standard quote (custom payment terms, off-policy discount, deal-specific contract amendment) before it goes to the approver. Vendor sources say these exceptions leave the quoting system the moment they need human judgment, and the approval rationale is often rebuilt by hand from the CPQ quote, the prior order form, and the discount policy matrix
+- **Proposed skill**: Given a CPQ quote export, the discount policy matrix, and the deal's prior order forms, produce a deal-exception packet that lists each off-policy term with its policy reference, computes the discount and total-contract-value delta against list, flags missing approver-required fields as `[NEEDS REVIEW]`, and drafts the approval rationale without making the routing decision
+- **Novelty rationale**: Salesforce and vendor guidance both say AI should summarize exception rationale while approval routing stays deterministic. Generic quote-summary prompts do not tie each exception to a named policy row or flag missing approver fields. Deal-desk-specific marketplace listings were not found in this pass. Vendor figures are unverified, so the Medium rating rests on the product-level signal
+- **Added**: 2026-12-13
+
+## Signal: Lease Amendment-Chain Reconciliation and Cross-Reference Resolution for Lease Abstracts
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://build.inc/insights/ai-lease-abstraction-commercial-real-estate.md
+- **Industry**: Legal
+- **Role**: Real Estate Paralegal / Lease Administrator
+- **Workflow step**: Reconciling a commercial lease abstract against its amendment chain and resolving cross-references, such as an escalation that applies "subject to the provisions of" another section or an exhibit, before the abstract is used for critical-date calendaring. A vendor guide reports amendment reconciliation at roughly 60–80% accuracy and cross-referenced exhibits as a known failure point, and recommends a trained reviewer verify options, co-tenancy, and exclusives
+- **Proposed skill**: Given a base lease, its numbered amendments, and any side letters, produce an ordered amendment-chain map that shows which clause each amendment supersedes or modifies, resolves each internal cross-reference to its section, and marks every unresolved reference or conflicting amendment as `[NEEDS REVIEW]` with the section numbers involved
+- **Novelty rationale**: Lease abstraction in general is covered by several listed Claude skills (for example, reggiechan74 lease-abstraction-specialist and claudskills lease-abstraction), so a generic abstract skill would be saturated and was scored Low. This signal targets the narrower amendment-chain and cross-reference step, which the listings reviewed do not describe as a separate deliverable. Evidence is vendor-sourced, so it is rated Medium
+- **Added**: 2026-12-13
+
+## Signal: Data Room Request List Reconciliation Against Received Documents
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.papermark.com/blog/due-diligence-request-list
+- **Industry**: Consulting
+- **Role**: Transaction Services Consultant (Financial Due Diligence)
+- **Workflow step**: Tracking the buyer's request list against what the seller has actually uploaded to the virtual data room. Each item must be matched to a received file, marked requested, received, under review, flagged, or cleared, and assigned to a workstream owner. Trackers from Intralinks, Papermark, and a practitioner-built sheet automate the status column but leave the matching of uploaded files to request items (often by file name and version) to the analyst
+- **Proposed skill**: Given the request list export and the data room index, match each received file to its request item, flag partial deliveries, superseded versions, and items with no matching file as `[NEEDS REVIEW]`, and produce a workstream-by-workstream follow-up note listing what to re-request from the seller
+- **Novelty rationale**: Request-list templates and tracker products exist, but none of the results reviewed offered an AI skill that matches uploaded files to request items and flags version and completeness gaps. Marketplace search returned no M&A diligence-tracker skill. Practitioner evidence is product-derived, so the signal is Medium rather than High
+- **Added**: 2026-12-13
