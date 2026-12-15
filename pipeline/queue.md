@@ -270,7 +270,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: SDR-to-AE Handoff Packet Completeness Check Against Qualification Criteria
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: DESIGNING
 - **Strength**: Medium
 - **Source**: https://www.default.com/post/how-to-automate-the-sdr-to-ae-handoff-process
 - **Industry**: Technology
@@ -459,4 +459,28 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Workflow step**: Monitoring AI-vendor sub-processor change notices (for example, DocuSign's notice removing Lexion as an AI sub-processor for Agreement Manager extractions; Adyen and PeopleForce notices with 20-day windows) and calculating the objection deadline from the governing DPA version, since objection windows differ by agreement (Anthropic's current DPA gives 15 days from notice and deems silence as consent; an older 2023 version gave 10 days), and commentary notes a notice period shorter than the internal review cycle is a procurement risk. Practitioners are left to reconcile this manually across vendor notice emails, RSS feeds, and signed DPAs
 - **Proposed skill**: Given a vendor sub-processor change notice and the executed DPA, extract the notice date, the DPA version and governing objection clause, compute the objection deadline in calendar days, check it against the internal review cycle, draft the objection email in the vendor's required format when one is specified, and mark any missing notice date or unclear DPA version as `[NEEDS REVIEW]` rather than assuming a window
 - **Novelty rationale**: Marketplace check (WebSearch of claudskills, skills.sh, tessl, claudeskills.info for sub-processor/DPA objection-tracking skills): no matching SKILL.md surfaced; results were vendor notice pages and DPA text only. Adjacent DPA-review skills are not the same step, since this one is deadline computation and objection drafting triggered by a change notice rather than a first-time contract review. Scored Medium rather than High because the practitioner evidence is commentary and vendor notices, not a named practitioner describing AI failure
+- **Added**: 2026-12-14
+
+## Signal: Fund-Level Side Letter MFN Election Scope Tracker
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.ontra.ai/blog/leverage-legal-tech-to-navigate-the-new-gp-lp-dynamic/
+- **Industry**: Finance
+- **Role**: Private Fund Counsel / Fund Compliance Manager
+- **Workflow step**: When a private fund closes and investors invoke most-favored-nation (MFN) elections, counsel must manually compare each investor's side letter scope language against the offering terms and the other side letters, decide which provisions are electable, and track notice windows. Vendor-reported practice describes this as outside counsel handling it by hand, a manual scope review taking two to three days per fund, and elections stretching from a 90-day target to 9-12 months
+- **Proposed skill**: Given the LPA, the fund's side letters, and an investor's MFN election request, extract each side letter's operative provisions and scope conditions into a comparison matrix, map which provisions the requesting investor may elect and on what conditions, track the election and notice deadlines, and flag any scope ambiguity or missing side letter as `[NEEDS REVIEW]` with the section or letter it draws from rather than assuming electability
+- **Novelty rationale**: Marketplace check (WebSearch of skills.sh and claudskills/claudemarket listings, 2026-12-14) surfaced no SKILL.md for side-letter or MFN-election scoping in private funds; results were drug-pricing MFN policy and investment-treaty MFN clause material. Adjacent fund skills (fund reporting, fund performance metrics) do not cover side-letter scope. Scored Medium rather than High because the practitioner evidence is vendor-sourced (Ontra), not a named practitioner's account
+- **Added**: 2026-12-14
+
+## Signal: Partner MDF Claim Proof-of-Performance Validation Against Program Rules
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://chatfin.ai/blog/every-channel-claim-is-evidence-from-the-payee/
+- **Industry**: Technology
+- **Role**: Channel Operations Manager / Partner Program Manager
+- **Workflow step**: When a channel partner submits a market development fund (MDF) reimbursement claim with proof-of-performance (PoE) documents, the channel manager must check each document against the program's eligibility rules, the partner's remaining fund balance, and any duplicate claim across programs before approving. Oracle Siebel and Microsoft Partner Center both leave this as a manual line-item review, and MDF vendors (Channelscaler, ChatFin, Zinfi) market AI-based PoE screening as the fix
+- **Proposed skill**: Given a partner MDF claim, its uploaded PoE documents, the program rules and the partner's fund ledger, check each claim line against eligibility criteria, verify the PoE document shows the activity date, amount and co-branding required by the program, flag duplicate or overlapping claims across programs, and route each claim to approve, request-more-proof, or deny with every unverifiable item marked `[NEEDS REVIEW]` against the specific rule or document it failed
+- **Novelty rationale**: Marketplace check (WebSearch of skills.sh, claudemarket.ai and claudskills listings, 2026-12-14) found only the gtmagents co-marketing-governance skill, which covers MDF budget tracking and closeout reconciliation, not claim-level proof-of-performance validation; partner-program and partner-tiering listings mention MDF only in passing. Scored Medium rather than High because the evidence is vendor product material, not a named practitioner's account of AI failure
 - **Added**: 2026-12-14
