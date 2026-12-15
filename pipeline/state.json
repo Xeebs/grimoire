@@ -1,11 +1,11 @@
 {
-  "current_phase": "PUBLISH",
-  "active_skill": "skills/finance/expert-call-mnpi-screener",
+  "current_phase": "FEEDBACK_CHECK",
+  "active_skill": null,
   "active_industry": "finance",
   "last_cycle": "2026-12-14T08:00:00Z",
   "last_research": "2026-12-14T10:05:00Z",
-  "last_publish": "2026-12-14T02:20:00Z",
-  "cycle_count": 19,
+  "last_publish": "2026-12-14T12:00:00Z",
+  "cycle_count": 20,
   "rate_limit_hit": false,
-  "notes": "Phase 5 (Test) executed for 'expert-call-mnpi-screener' (finance), signal 'Expert Network Call Transcript MNPI Screening Before Synthesis', design attempt 3 of 3 (final attempt). Spawned the quality-auditor subagent exactly once against both test scenarios, ignoring the stale attempt-2 FAIL result.md on disk and running a full fresh re-run per testing.md. Result: PASS -- scenario 1 9/9 criteria, scenario 2 9/9 criteria, including explicit confirmation that turn 6 (the specific attempt-2 failure point: a general, publicly-consistent clinical trial design/endpoint statement sourced to a named/restricted sponsor) now correctly passes through unflagged via the new Carve-out sub-block added in attempt 3. Full report written to skills/finance/expert-call-mnpi-screener/tests/result.md, overwriting the stale attempt-2 content. Queue signal marked status: TESTING with PASS result noted inline. current_phase set to PUBLISH so the next heartbeat firing spawns the publisher subagent -- publisher was NOT spawned in this invocation."
+  "notes": "Phase 6 (Publish) executed for 'expert-call-mnpi-screener' (finance), signal 'Expert Network Call Transcript MNPI Screening Before Synthesis'. Publisher subagent verified gh auth as Xeebs, re-confirmed PASS verdict and all 6 CLAUDE.md quality-bar criteria (Novel, Specific, Industry-grounded, Tested 9/9x2, Dual-format, Auditable) from SKILL.md/README.md/tests/result.md, then committed (e27a464) and pushed skills/finance/expert-call-mnpi-screener/ to origin main. Created GitHub Discussion in Announcements category: https://github.com/Xeebs/grimoire/discussions/25. Sent push notification (desktop only; mobile skipped, Remote Control inactive). Logged to pipeline/published.md, marked queue.md signal status PUBLISHED, and cleared active_skill. current_phase set to FEEDBACK_CHECK so the next heartbeat firing starts a new cycle."
 }
