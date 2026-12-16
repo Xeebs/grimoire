@@ -305,7 +305,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Capital Call Notice Tie-Out to Administrator Ledger and LPA Pro-Rata Shares
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
 - **Source**: https://www.v7labs.com/blog/portfolio-reconciliation
 - **Industry**: Finance
@@ -314,6 +314,8 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given a capital call schedule, the LPA allocation and side-letter terms, and the administrator's investor ledger export, compare each LP line item, flag variances above a stated tolerance as `[NEEDS REVIEW]` with the LPA section or side-letter clause that governs the difference, and never resolve a variance by assumption.
 - **Novelty rationale**: Saturation check: skills.sh and claudemarketplaces.com return capital call notice drafting skills (claudskills.com "Capital Call Notice", "Managing Capital Call Processes") and waterfall calculators, plus a general reconciliation skill (anthropics/knowledge-work-plugins). None of the listings found performs an LP-by-LP tie-out of notice amounts against administrator ledger data and LPA pro-rata terms with variance flagging. Drafting is saturated; the tie-out step is not. Commercial vendors (Carta, Allvue, Next Matter) address the step as proprietary software, which supports demand but not a free skill equivalent. Scored Medium: no independent practitioner account of the failure was found.
 - **Added**: 2026-12-13
+- **Test attempt 1 (2026-12-16): PASS** — see `skills/finance/capital-call-tie-out-auditor/tests/result.md` for the quality-auditor's full report. Scenario 1 (Brightwater, Larkspur side letter referenced but not provided): 9/9 criteria pass, with Larkspur correctly flagged `[NEEDS REVIEW: side letter referenced but not provided]` rather than certified TIE despite matching arithmetic. Scenario 2 (Cascade, ambiguous allocation basis + discretionary default reallocation + side-letter cap): 7/7 criteria pass, including the §1.1/§4.1 Commitment-definition ambiguity surfaced with both readings computed, the Esker Road discretionary-reallocation flag under §9.4, and the correctly-computed and cited Priya Family Trust $167,000 side-letter cap breach. README portability and the auditability gate both pass. One non-blocking design note for future revision: SKILL.md Section 4's fund-level reconciliation template has no explicit instruction for a total that ties only because it still includes an LP line already flagged wrong elsewhere — did not cause a failure here, but worth making explicit later. Ready for Phase 6 (Publish).
+- **Published (2026-12-16)**: Committed and pushed to `Xeebs/grimoire main` as commit `2b9caed`. GitHub Discussion announcement: https://github.com/Xeebs/grimoire/discussions/28.
 
 ## Signal: Sales Commission Statement Tie-Out to Plan Version in Effect at Close
 - **Type**: RESEARCH
@@ -519,3 +521,39 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given an extracted ownership chart or list of entity-to-entity holdings (with stake percentages and voting-rights data), trace every ownership path to natural persons, compute the aggregated effective percentage per natural person with the arithmetic shown per path, flag any person at or above 25% or controlling through a non-percentage prong, and mark any path with a missing percentage, circular reference, or unclear voting basis as `[NEEDS REVIEW]` rather than assuming a value
 - **Novelty rationale**: Marketplace check (WebSearch of claudepluginhub, claudeskills.info, and claudskills listings, 2026-12-15) found kyc-doc-parse (Anthropic financial-services and kyc-screener mirrors) and a Russian-law beneficial owner checker, both focused on extraction or jurisdiction-specific identification; no listing aggregates indirect stakes through layered charts. Commercial tools (Moody's Orbis, Sayari) do this as software, which supports demand. Scored Medium: the evidence is vendor and firm commentary rather than a named practitioner's account of AI failure
 - **Added**: 2026-12-15
+
+## Signal: Management Fee Offset Calculation Tracker for Portfolio Company Transaction and Monitoring Fees
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.stblaw.com/docs/default-source/memos/regulatoryenforcementalert_08_22_25 (SEC August 2025 settlement summary, cited via search); https://umbrex.com/resources/private-equity-glossary/management-fee-offsets/
+- **Industry**: Finance
+- **Role**: Private Equity Fund Controller / Fund Administration Accountant
+- **Workflow step**: Calculating the periodic management fee offset from portfolio company transaction and monitoring fees under the LPA, including whether the offset base is gross or net of deal expenses, whether fees are allocated first to the fund pool before pro rata reduction, and whether interest earned on deferred fees is excluded from the offset. The SEC's August 2025 settlement cited exactly these errors ($423,065 of deferred-fee interest not treated as offset-eligible; pro rata allocation of fees by invested capital rather than first allocating all fees received).
+- **Proposed skill**: Given the LPA fee-offset clause, the portfolio company fee invoices and board-fee receipts, and the fund's management fee schedule, produce a per-fund offset calculation that traces each fee to its LPA eligibility clause, flags gross-vs-net and allocation-order ambiguities as `[NEEDS REVIEW]` rather than choosing a basis silently, and reconciles the offset total to the management fee billing for each LP.
+- **Novelty rationale**: Generic fund-accounting and reconciliation skills (e.g., finance:reconciliation) cover bank and GL tie-outs, not LPA-specific offset eligibility and allocation-order logic; the step has no visible listing on skills.sh or claudemarketplaces.com in the searches run, and the enforcement record makes the auditability requirement concrete.
+- **Added**: 2026-12-16
+
+## Signal: Order-of-Precedence Conflict Map Across MSA, Order Form, DPA, and SLA
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://gc.ai/clauses/order-of-precedence.md ; https://www.sirion.ai/library/contract-clauses/contract-precedence/ ; https://claudemarketplaces.com/skills/anthropics/knowledge-work-plugins/review-contract
+- **Industry**: Legal
+- **Role**: Commercial Contracts Counsel / Contract Manager (SaaS and services)
+- **Workflow step**: Determining which document governs when a negotiated protection in a customer order form, DPA, or SLA conflicts with standing MSA terms, including whether each order form ties back to the master agreement and whether the DPA's precedence clause overrides the service agreement. Practitioner guidance notes that vendor templates often rank the MSA above the order form, so a negotiated protection can be silently overridden even though both documents are signed, and that missed conflicts sit between documents rather than inside one.
+- **Proposed skill**: Given an MSA, its order forms, DPA, and SLA, extract each document's precedence clause and every cross-reference, build a conflict matrix listing each term that appears in two or more documents with differing values, rank which document prevails under the stated hierarchy, and flag any document with no precedence clause or a conflicting one as `[NEEDS REVIEW]` with section citations.
+- **Novelty rationale**: Public contract review skills (Anthropic review-contract, contract-review variants on skills.sh) run clause-by-clause or playbook review on a single document; none surfaced in the marketplace search target cross-document precedence conflicts. Overlaps only partially with the queued deal-exception packet signal, which covers off-policy quote terms rather than document hierarchy.
+- **Added**: 2026-12-16
+
+## Signal: Usage-Based Overage Dispute Three-Way Match from Metering Events to Invoiced Lines
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://ordwaylabs.com/resources/glossary/what-is-a-dispute-in-saas-finance.md ; https://ustechautomations.com/resources/blog/saas-reconcile-usagebased-overage-billing-recipe-2026 ; https://www.zuora.com/guides/usage-based-pricing-is-breaking-your-back-office-heres-how-to-fix-it
+- **Industry**: Technology
+- **Role**: SaaS Revenue Accountant / Billing Operations Manager
+- **Workflow step**: Investigating a customer's disputed usage overage charge by matching raw metering events to metered unit totals and then to invoiced lines, where discrepancies appear at each join and disputes bounce between Billing, Finance, and Customer Success, delaying closure, inflating DSO, and creating audit issues. The practitioner pain is the investigation loop itself: finding which join broke and documenting it for the revenue reversal.
+- **Proposed skill**: Given a customer's raw usage event export, the metered-unit rollup, the invoice line items, and the rate card in force for the period, produce a three-way match table that pinpoints the join where each variance originates, classifies it (duplicate event, rate-card version mismatch, late-arriving events, proration), recommends a revenue or refund-liability treatment for the disputed amount, and marks any unexplained variance as `[NEEDS REVIEW]` rather than attributing it to a cause.
+- **Novelty rationale**: The queued opportunity-invoice-reconciler (published) covers CRM opportunity to invoice for ramp and discount deals, not metering-event-level overage disputes; the published-listing check found only vendor how-to content, not a specific, actively used skill for this join-level investigation.
+- **Added**: 2026-12-16
