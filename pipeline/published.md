@@ -7,6 +7,7 @@
 | 2026-12-13 | cecl-qualitative-overlay-narrative-drafter | Finance | Bank Credit/Allowance Analyst (CECL) / ALLL Committee Support | https://github.com/Xeebs/grimoire/discussions/23 | |
 | 2026-12-14 | opportunity-invoice-reconciler | Technology | RevOps Manager / Sales Finance Analyst | https://github.com/Xeebs/grimoire/discussions/24 | |
 | 2026-12-14 | expert-call-mnpi-screener | finance | Investment Research Associate / Expert Network Analyst | https://github.com/Xeebs/grimoire/discussions/25 | |
+| 2026-12-15 | sdr-ae-handoff-packet-auditor | technology | SDR Manager / RevOps Manager | https://github.com/Xeebs/grimoire/discussions/26 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
