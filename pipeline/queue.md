@@ -351,7 +351,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Bank Statement Extraction Integrity Check Before Reconciliation
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: DESIGNING
 - **Strength**: Medium
 - **Source**: https://publicaccountant.com.au/features/ai-accounting-future-accuracy-challenge/
 - **Industry**: Finance
