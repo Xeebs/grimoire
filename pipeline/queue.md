@@ -351,7 +351,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Bank Statement Extraction Integrity Check Before Reconciliation
 - **Type**: RESEARCH
-- **Status**: DESIGNING
+- **Status**: TESTING
 - **Strength**: Medium
 - **Source**: https://publicaccountant.com.au/features/ai-accounting-future-accuracy-challenge/
 - **Industry**: Finance
@@ -360,6 +360,8 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given a bank statement PDF or extracted table and the statement's stated opening balance, closing balance, and transaction count, verify the extraction by recomputing the running balance row by row and comparing row count and totals to the stated figures, flagging each row whose sign, amount, or date cannot be confirmed as `[NEEDS REVIEW]` with the page and line reference, and never auto-correcting a row silently.
 - **Novelty rationale**: Bank reconciliation is a crowded use case, but the extraction-integrity gate (running-balance recompute and sign preservation before matching) is a separate, verifiable step that generic reconciliation prompts skip. Finance reconciliation plugins assume clean input rows.
 - **Added**: 2026-12-13
+- **Design attempts**: 1
+- **Test attempt 1 (2026-12-17)**: FAIL. Scenario 1: 7/7 PASS. Scenario 2: 4/6 — failed on "localizes the discrepancy to row 4" and the required auditability criterion. With only a final-balance anchor (no per-row balance, no count anchor), the $9.00 gap is equally explained by a transposition in row 1, row 4, or row 9 — no distinguishing evidence in the input. The skill's localization step assumes a distinguishing clue is always available (true in Scenario 1 via a sign/description contradiction, false in Scenario 2's deliberately ambiguous no-anchor case), so naming "row 4" would mean silently resolving a genuine 3-way ambiguity, violating the skill's own never-silently-resolve rule. See `skills/finance/bank-statement-extraction-integrity-auditor/tests/result.md` for full detail and two proposed fixes (add an explicit N-way-ambiguity disclosure fallback for the final-balance-only case, or revise Scenario 2's input to include a uniquely-distinguishing citable clue).
 
 ## Signal: CRM Write-Back Gate for AI-Generated Call Summaries
 - **Type**: RESEARCH
