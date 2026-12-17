@@ -10,6 +10,7 @@
 | 2026-12-15 | sdr-ae-handoff-packet-auditor | technology | SDR Manager / RevOps Manager | https://github.com/Xeebs/grimoire/discussions/26 | |
 | 2026-12-16 | ai-assertion-verification-log-builder | legal | Litigation Associate / Practice Group Knowledge Manager | https://github.com/Xeebs/grimoire/discussions/27 | |
 | 2026-12-16 | capital-call-tie-out-auditor | finance | Fund Controller / Fund Accountant (Private Equity or Private Credit) | https://github.com/Xeebs/grimoire/discussions/28 | |
+| 2026-12-16 | commission-plan-version-tie-out-auditor | technology | Sales Compensation Analyst / RevOps Manager | https://github.com/Xeebs/grimoire/discussions/29 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader

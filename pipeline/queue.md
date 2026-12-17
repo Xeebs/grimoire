@@ -319,7 +319,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Sales Commission Statement Tie-Out to Plan Version in Effect at Close
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
 - **Source**: https://www.quotapath.com/blog/commission-cost-finance/
 - **Industry**: Technology
@@ -328,6 +328,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given a commission plan document with version effective dates, a CRM closed-won export with split-credit fields, and the commission statement for one rep or period, recompute each deal's credit against the plan version in force at close date, mark each line as matched, variance, or unresolvable with `[NEEDS REVIEW]` and the plan clause cited, and draft the dispute-response explanation for the rep.
 - **Novelty rationale**: Commission platforms (CaptivateIQ, Everstage, Fullcast) market this as software, not as a portable reasoning skill. Existing GTM skills cover handoffs and battlecards, not comp-statement audit. The plan-version-at-close-date logic and clause-cited dispute drafting are the specific undercovered moves.
 - **Added**: 2026-12-13
+- **Test attempt 1 (2026-12-16): PASS** — see `skills/technology/commission-plan-version-tie-out-auditor/tests/result.md` for the quality-auditor's full report. All 10 criteria passed on both Scenario 1 (Fernwood Analytics, v2.3→v2.4 cutover, boundary-date deal, bad 90% split) and Scenario 2 (Lintel Cloud, blank-invoice deal, CRM deal missing from statement). Quality Bar gate passed. Ready for Phase 6 (Publish).
 
 ## Signal: Portfolio Company KPI Definition Normalization and GL Tie-Out for LP Reporting
 - **Type**: RESEARCH
@@ -556,4 +557,40 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Workflow step**: Investigating a customer's disputed usage overage charge by matching raw metering events to metered unit totals and then to invoiced lines, where discrepancies appear at each join and disputes bounce between Billing, Finance, and Customer Success, delaying closure, inflating DSO, and creating audit issues. The practitioner pain is the investigation loop itself: finding which join broke and documenting it for the revenue reversal.
 - **Proposed skill**: Given a customer's raw usage event export, the metered-unit rollup, the invoice line items, and the rate card in force for the period, produce a three-way match table that pinpoints the join where each variance originates, classifies it (duplicate event, rate-card version mismatch, late-arriving events, proration), recommends a revenue or refund-liability treatment for the disputed amount, and marks any unexplained variance as `[NEEDS REVIEW]` rather than attributing it to a cause.
 - **Novelty rationale**: The queued opportunity-invoice-reconciler (published) covers CRM opportunity to invoice for ramp and discount deals, not metering-event-level overage disputes; the published-listing check found only vendor how-to content, not a specific, actively used skill for this join-level investigation.
+- **Added**: 2026-12-16
+
+## Signal: Form ADV Part 2A AI-Capability Claim Substantiation Gate
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.investmentnews.com/transformation/rias-flag-ai-risk-in-form-adv-more-often-than-they-admit-using-ai/269115 ; https://workwisesolutions.org/guides/form-adv-ai-disclosure-investment-advisers.html
+- **Industry**: Finance
+- **Role**: Chief Compliance Officer / Investment Adviser Compliance Analyst (RIA)
+- **Workflow step**: When an RIA's annual Form ADV Part 2A brochure is updated, checking each AI-related statement (both claimed AI capability and claimed AI use) against the firm's actual AI tool inventory and use records before filing. A peer-reviewed study of 388 brochures (reported Oct 2026) found 27.6% of brochures contain AI-risk language but only 23.7% disclose AI use, and the same study cites the SEC's March 2024 Delphia and Global Predictions cases, where advisers were charged for overstating AI capabilities, including in brochures. Schwab's 2026 RIA survey reports 63% of RIAs use AI, so the disclosure gap is a verification problem as much as a drafting one
+- **Proposed skill**: Given the current Part 2A brochure text, the firm's AI tool inventory (tool, vendor, use case, who uses it), and the prior-year brochure, extract every AI-related statement, classify each as capability claim, use disclosure, or risk statement, mark any capability claim with no matching use record or any use record absent from the brochure as `[NEEDS REVIEW]` citing the Item and paragraph, and produce a substantiation log for compliance-officer sign-off without deciding materiality or legal sufficiency
+- **Novelty rationale**: Marketplace check (WebSearch of skills.sh, claudemarketplaces, skillsdirectory, claudskills, 2026-12-16): the Form ADV listings (casemark form-adv, lev-os form-adv, claudskills form-adv) draft filings, and the joellewis client-disclosures skill checks Part 2A completeness; none checks AI-capability statements against a use inventory or maps them to the SEC Marketing Rule and enforcement pattern. Scored Medium rather than High because the evidence is a study and a regulatory-enforcement record, not a named practitioner's account of a failure
+- **Added**: 2026-12-16
+
+## Signal: Discovery Response Boilerplate Objection and Rule 34 Specificity Audit
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.troutman.com/insights/remove-boilerplate-from-your-discovery-responses-a-modest-proposal-on-a-path-forward/ ; https://www.logikcull.com/blog/no-boilerplate-objections-parties-need-to-explain-withheld-documents-on-a-privilege-log
+- **Industry**: Legal
+- **Role**: Litigation Associate / Discovery Attorney
+- **Workflow step**: Before serving responses to requests for production or interrogatories, checking each objection against its specific request and removing generic "general objections" that Rule 34(b)(2)(B) treats as insufficient. Courts have held generic objections waive the objection, and a 2023 Delaware Chancery decision found a seven-page set of general objections led to waiver plus fee-shifting. Drafting tools that generate response sets tend to produce the same boilerplate block across every request, and the waiver consequence attaches to the served response, not to the draft
+- **Proposed skill**: Given a set of discovery requests and a draft response set, classify each objection as request-specific, general/boilerplate, or privilege-based; flag every boilerplate objection and every request answered with only an objection (no stated scope of production) as `[NEEDS REVIEW]` citing the request number and Rule 34(b)(2)(B)-(C) requirement; and output a per-request objection table stating what must be specified or withdrawn before service, without asserting that any objection is valid
+- **Novelty rationale**: Marketplace check (WebSearch of skills.sh, claudemarketplaces, tessl, claudeskills listings, 2026-12-16) found no skill that audits discovery responses for objection specificity; results were skill-review tools and generic legal discovery commentary. The e-discovery privilege log generator and the AI custodian hold scoper in the queue or published set cover privilege logs and hold notices, not the served-response objection audit
+- **Added**: 2026-12-16
+
+## Signal: Proposal Past-Performance and Client-Reference Claim Verification Before Bid Submission
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.kantiv.com/blog/ai-proposal-writing-aec-generic-ai-risk ; https://www.apm.org.uk/blog/when-ai-sounds-confident-but-gets-it-wrong-a-case-study-in-project-delivery/
+- **Industry**: Consulting
+- **Role**: Proposal Manager / Engagement Manager (bid team)
+- **Workflow step**: Before a consulting or professional-services proposal is submitted, verifying every "relevant experience" claim, named past project, and reference against delivered-work evidence. A vendor-reported anecdote describes a lost bid presented as a "successfully delivered" $12M project, duplicated in the archive with its caveat dropped, and an AI-drafted case study that looked close enough to a client's work but described a different operating model. APM's practitioner guidance recommends confirming each reference exists and its metadata before submission. The GAO's September 2025 sanction of a bid protester for AI hallucinations shows the exposure runs to procurement disputes
+- **Proposed skill**: Given a draft proposal, the firm's past-performance database extract with delivery status and client-approval flags, and the RFP's experience and reference requirements, extract each experience or reference claim, match it to a database record with delivery status, flag claims that match only a lost bid, an unapproved reference, or a non-matching operating model as `[NEEDS REVIEW]` with the proposal section and record ID, and output a claim-evidence table for bid-lead sign-off
+- **Novelty rationale**: Marketplace check (WebSearch of skills.sh, claudemarketplaces, claudeskills.info, tessl, skillsdirectory, 2026-12-16): the RFP-response listings (claudeskills.info rfp-response, onewave cowork-rfp-response, tessl rfp-responder, SharePoint proposal review, agensi federal-proposal-skills) draft or compliance-check responses; the SharePoint review checks AI drafts for grounding in source material but does not verify references or delivery status. Reference and past-performance verification is not covered by a specific listing. Scored Medium rather than High: the failure evidence is vendor anecdote and a secondary LinkedIn report of the GAO sanction, not a named practitioner's first-hand account
 - **Added**: 2026-12-16
