@@ -12,6 +12,7 @@
 | 2026-12-16 | capital-call-tie-out-auditor | finance | Fund Controller / Fund Accountant (Private Equity or Private Credit) | https://github.com/Xeebs/grimoire/discussions/28 | |
 | 2026-12-16 | commission-plan-version-tie-out-auditor | technology | Sales Compensation Analyst / RevOps Manager | https://github.com/Xeebs/grimoire/discussions/29 | |
 | 2026-12-17 | kpi-definition-gl-tie-out-auditor | finance | Private Equity Fund Controller / Portfolio Finance Associate | https://github.com/Xeebs/grimoire/discussions/30 | |
+| 2026-12-18 | deal-exception-packet-builder | technology | Deal Desk Manager / RevOps Manager | https://github.com/Xeebs/grimoire/discussions/31 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader

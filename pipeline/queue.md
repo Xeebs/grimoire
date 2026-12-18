@@ -386,7 +386,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Non-Standard Deal Exception Packet Assembly for Deal Desk Approval
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
 - **Source**: https://dealhub.io/blog/revenue-operations/beyond-ai-experimentation-how-revops-is-turning-ai-into-governed-revenue-execution/
 - **Industry**: Technology
@@ -696,6 +696,30 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given the prior 13-week forecast, the actual bank activity export for the elapsed weeks, and the AR and AP aging used to build the forecast, classify each receipt and disbursement variance as timing (same item, different week, with the week shift stated), volume, or true change, tie the actual total for each week to bank activity, and flag any variance whose cause cannot be isolated to a specific item as `[NEEDS REVIEW]` rather than labeling it timing by default
 - **Novelty rationale**: Marketplace check (WebSearch of claudskills.com and skills.sh, 2026-12-17): the listings found (claudskills managing-cash-flow-forecasting; skills.sh finsilabs cash-flow-forecasting) build the rolling forecast rather than attribute weekly variance. The generic finance variance-analysis skill decomposes P&L-style variances and does not work at the week-timing and bank-line level. Scored Medium: the hour and accuracy figures are vendor claims, and no practitioner account of AI variance failure was found
 - **Added**: 2026-12-17
+
+## Signal: Bankruptcy Proof of Claim Three-Way Reconciliation Against Debtor's Schedules and Underlying Ledger
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://imagetotable.ai/blog/proof-of-claim-reconciliation ; https://www.justice.gov/jm/civil-resource-manual-64-creditors-claims-bankruptcy-proceedings ; https://www.leagle.com/decision/inbco20261008685
+- **Industry**: Legal
+- **Role**: Bankruptcy Claims Agent / Restructuring Paralegal (Chapter 11 Claims Reconciliation)
+- **Workflow step**: For each filed proof of claim, comparing the claimed amount, basis, and priority classification against the debtor's own schedules (Schedule D/E/F) and the underlying invoice or AR ledger, to decide whether the claim should be allowed as filed, reconciled to the scheduled amount, or referred for objection. A vendor blog on this step notes a proof of claim can match the debtor's schedule to the cent and still assert the wrong basis or priority, and FRBP 3001(c) requires supporting documentation that is frequently missing or inconsistent across the three records; a 2026 bankruptcy court opinion (In re Berman) disallowed a claim that lacked a stated amount and basis
+- **Proposed skill**: Given a filed proof of claim (Official Form 410), the debtor's schedule entry for that creditor, and the underlying invoice/ledger detail, compare the claimed amount, basis, and priority classification across all three records line by line, flag any mismatch in amount, classification (secured/priority/unsecured), or missing Rule 3001(c) supporting documentation as `[NEEDS REVIEW]` with the specific field and record it comes from, and recommend allow-as-filed, reconcile-to-scheduled-amount, or refer-for-objection without making the allowance decision itself
+- **Novelty rationale**: Checked claudskills.com, skills.sh, claudemarketplaces.com, agensi.io, skillsmp.com, and playbooks.com for bankruptcy claims skills (2026-12-18). Found claudskills.com's `bankruptcy-proof-of-claim` (CaseMark; drafts a filing-ready Form 410 for the creditor filing the claim) and `objection-to-proof-of-claim` (drafts the debtor's adversarial objection under 11 U.S.C. §502), plus a `bankruptcy-interest-calculation` skill for pre-petition interest worksheets — none of these reconciles an already-filed claim against the debtor's own schedules and ledger as a three-way tie-out; claim-drafting and objection-drafting are both saturated but the reconciliation/triage step upstream of the objection decision is not covered by any listing found. Distinct from the published e-discovery/deposition-focused legal skills and from the queued K-1 outside-basis reconciliation signal (fund tax, not bankruptcy claims)
+- **Added**: 2026-12-18
+
+## Signal: AML/Sanctions Screening Alert Disposition Narrative with Field-Level Audit Trail
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://sayari.com/wp-content/uploads/2026/05/Sayari_Alert_Adjudication_AMLA_Intelligence_Brief.pdf ; https://www.fticonsulting.com/insights/articles/beyond-speculation-applying-ai-sanctions-compliance ; https://www.flagright.com/insight/disposition
+- **Industry**: Finance
+- **Role**: AML/BSA Compliance Analyst (Sanctions and Watchlist Alert Investigation)
+- **Workflow step**: After a sanctions, watchlist, or PEP screening alert fires, the analyst investigates the match (name similarity, date of birth, nationality, transaction context) against the firm's own customer and transaction records, decides true-positive or false-positive, and writes the disposition narrative documenting the reasoning. Vendor sources put this at roughly 20-30 analyst minutes per alert against a 90-95% false-positive rate from name-matching tools, and note that the AMLA examination regime (effective July 2026) now treats disposition rationale traceable to authoritative source data, not a checkbox disposition, as an exam criterion
+- **Proposed skill**: Given a screening alert (matched name, watchlist/PEP hit detail, transaction or customer context) and the underlying customer/transaction records, compare the alert's match fields against the authoritative source record field by field, draft a disposition narrative stating which fields matched or diverged (name, DOB, nationality, entity type) and the resulting true-positive/false-positive determination with its supporting reasoning, cite the specific source record and field each narrative statement draws from, and mark any alert where the available fields cannot support a confident disposition as `[NEEDS REVIEW]` rather than defaulting to false-positive
+- **Novelty rationale**: Checked skills.sh, claudemarketplaces.com, skilldb.dev, agent37.com, and skillselion.com (2026-12-18). Found one close listing — skillselion's `aml-compliance` (daemon-blockint-tech/agentic-enteprises-skill) — which drafts SAR/STR narrative structure and covers PEP/sanctions/adverse-media screening with match disposition and an audit trail. That listing operates at the case/filing level (SAR/STR narrative for an already-confirmed suspicious-activity case) rather than the per-alert triage step before a SAR decision is reached, and its listing text does not show a field-by-field match-reconciliation method against the source record. Only one specific listing found, below the 3+ saturation threshold, so scored Medium with this overlap flagged explicitly for the skill-designer's own novelty check to re-verify against the full SKILL.md before design
+- **Added**: 2026-12-18
 
 ## Signal: Change-Order Detection for Out-of-SOW Client Requests Against Engagement Scope
 - **Type**: RESEARCH
