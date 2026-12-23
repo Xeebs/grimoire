@@ -13,6 +13,7 @@
 | 2026-12-16 | commission-plan-version-tie-out-auditor | technology | Sales Compensation Analyst / RevOps Manager | https://github.com/Xeebs/grimoire/discussions/29 | |
 | 2026-12-17 | kpi-definition-gl-tie-out-auditor | finance | Private Equity Fund Controller / Portfolio Finance Associate | https://github.com/Xeebs/grimoire/discussions/30 | |
 | 2026-12-18 | deal-exception-packet-builder | technology | Deal Desk Manager / RevOps Manager | https://github.com/Xeebs/grimoire/discussions/31 | |
+| 2026-12-23 | lease-amendment-chain-reconciler | legal | Real Estate Paralegal / Lease Administrator | https://github.com/Xeebs/grimoire/discussions/32 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader

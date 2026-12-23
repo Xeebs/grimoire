@@ -398,7 +398,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Lease Amendment-Chain Reconciliation and Cross-Reference Resolution for Lease Abstracts
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
 - **Source**: https://build.inc/insights/ai-lease-abstraction-commercial-real-estate.md
 - **Industry**: Legal
