@@ -16,6 +16,7 @@
 | 2026-12-23 | lease-amendment-chain-reconciler | legal | Real Estate Paralegal / Lease Administrator | https://github.com/Xeebs/grimoire/discussions/32 | |
 | 2026-12-23 | data-room-request-reconciler | consulting | Transaction Services Consultant (Financial Due Diligence) | https://github.com/Xeebs/grimoire/discussions/33 | |
 | 2026-12-23 | margin-call-dispute-notice-drafter | finance | Collateral Analyst / Derivatives Operations Analyst (OTC margining) | https://github.com/Xeebs/grimoire/discussions/34 | |
+| 2026-12-23 | cost-takeout-savings-realization-reconciler | consulting | Cost Transformation Consultant / PMO Lead (Cost-Takeout Program) | https://github.com/Xeebs/grimoire/discussions/35 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
