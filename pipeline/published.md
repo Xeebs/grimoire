@@ -18,6 +18,7 @@
 | 2026-12-23 | margin-call-dispute-notice-drafter | finance | Collateral Analyst / Derivatives Operations Analyst (OTC margining) | https://github.com/Xeebs/grimoire/discussions/34 | |
 | 2026-12-23 | cost-takeout-savings-realization-reconciler | consulting | Cost Transformation Consultant / PMO Lead (Cost-Takeout Program) | https://github.com/Xeebs/grimoire/discussions/35 | |
 | 2026-12-24 | subprocessor-change-objection-deadline-calculator | legal | Privacy Counsel / Vendor Contracts Manager | https://github.com/Xeebs/grimoire/discussions/36 | |
+| 2026-12-25 | side-letter-mfn-election-scope-tracker | finance | Private Fund Counsel / Fund Compliance Manager | https://github.com/Xeebs/grimoire/discussions/37 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
