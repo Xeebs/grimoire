@@ -20,6 +20,8 @@
 | 2026-12-24 | subprocessor-change-objection-deadline-calculator | legal | Privacy Counsel / Vendor Contracts Manager | https://github.com/Xeebs/grimoire/discussions/36 | |
 | 2026-12-25 | side-letter-mfn-election-scope-tracker | finance | Private Fund Counsel / Fund Compliance Manager | https://github.com/Xeebs/grimoire/discussions/37 | |
 | 2026-12-25 | reg-sp-breach-notice-deadline-calculator | finance | Chief Compliance Officer / Privacy Counsel (broker-dealer or registered investment adviser) | https://github.com/Xeebs/grimoire/discussions/38 | |
+| 2026-12-26 | beneficial-ownership-chain-aggregator | finance | KYC / AML Analyst (Customer Due Diligence) | https://github.com/Xeebs/grimoire/discussions/39 | |
+| 2026-12-26 | management-fee-offset-reconciliation-auditor | finance | Private Equity Fund Controller / Fund Administration Accountant | https://github.com/Xeebs/grimoire/discussions/40 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader

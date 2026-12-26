@@ -573,7 +573,8 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Indirect Beneficial Ownership Percentage Aggregation Across Layered Ownership Charts
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
+- **Design attempts**: 1
 - **Strength**: Medium
 - **Source**: https://wecangroup.ch/blog/automating-ubo-beneficial-ownership-verification ; https://www.moodys.com/web/en/us/kyc/resources/insights/ai-powered-kyc-how-are-businesses-automating-kyc-in-2026.html ; https://www.sanctionscanner.com/blog/ai-powered-kyb-a-new-era-of-business-verification-1208
 - **Industry**: Finance
@@ -585,7 +586,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Management Fee Offset Calculation Tracker for Portfolio Company Transaction and Monitoring Fees
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
 - **Source**: https://www.stblaw.com/docs/default-source/memos/regulatoryenforcementalert_08_22_25 (SEC August 2025 settlement summary, cited via search); https://umbrex.com/resources/private-equity-glossary/management-fee-offsets/
 - **Industry**: Finance
@@ -1212,3 +1213,39 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given an invoice's time entries and expense lines plus the matter's engagement letter or billing-disclosure record, flag any time entry whose narrative indicates AI-assisted efficiency gain billed at a rate/duration inconsistent with actual attorney effort, flag any AI-related expense line charged to the matter where no corresponding client disclosure is on file, and flag any AI tool cost that reads as general firm overhead rather than matter-specific; mark any entry where the narrative is too vague to classify as `[NEEDS REVIEW]` rather than assuming compliance, citing the specific guideline section relied on for each flag
 - **Novelty rationale**: Marketplace check (WebSearch of skills.sh, claudemarketplaces.com, agent37.com, claudepluginhub and agensi.io, 2026-12-25): existing legal-invoice-review listings (claudepluginhub's invoice-review-compliance, agensi.io billing-operations, a Dutch time-entry-review skill) check invoices against general billing guidelines, block-billing, and rate rules — none check for the NYSBA's October 2026 AI-specific no-time-saved-billing rule or its matter-specific AI-expense disclosure requirement, which postdates those listings' coverage. Scored Medium rather than High because this is a newly adopted guideline rather than a named practitioner's account of a failure, and secondary coverage (FindLaw vs. ABA Journal/MLex) disagrees on emphasis, so the underlying rule needs verification against the primary NYSBA PDF before a skill is designed
 - **Added**: 2026-12-25
+
+## Signal: ACORD Submission Intake Field-Level Verification Against Supporting Schedules Before Rekeying
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.furtherai.com/blog/best-ai-acord-form-data-extraction ; https://www.v7labs.com/blog/insurance-document-automation-ai ; https://www.activepieces.com/blog/extract-data-from-acord-forms-ai-for-insurance-teams
+- **Industry**: Finance
+- **Role**: New Business Intake Analyst (Commercial P&C Brokerage)
+- **Workflow step**: After a broker submission packet is split and an ACORD 125, 126, or 140 is extracted, the intake analyst must check each extracted value (FEIN, locations, prior carrier, loss history, TIV, coverage limits) against the statement of values, loss runs, and other packet attachments before keying it into the agency management system and comparative raters. Vendor sources describe a misread "6" for "8" on an ACORD 125, transposed FEIN digits that block automated OFAC checks, and OCR errors on VINs and driver names that trigger portal rejections. V7 Labs notes that an extraction error nobody catches becomes a mispriced policy.
+- **Proposed skill**: Given an extracted ACORD 125/126/140 field set and the remaining packet attachments as text, cross-check each high-consequence field against its corroborating schedule, flag every disagreement, transposition-pattern mismatch, or missing mandatory field as `[NEEDS REVIEW: ...]` with the form and line it came from, and never silently accept an extracted value that the packet contradicts.
+- **Novelty rationale**: Saturation check (skills.sh, claudemarketplaces.com, claudskills listings, 2026-12-25): no Claude skill for ACORD intake verification surfaced; the ACORD extraction space is served by commercial products (UiPath, ABBYY, Cassidy, Nomad Data, Unstract, FurtherAI), not by open skills, and none of them publish a cross-field verification step with a flag-don't-fix rule. Caveat: the error examples come from vendor blogs; no independent error-rate study was found, so scored Medium pending a second independent source.
+- **Added**: 2026-12-25
+
+## Signal: Adjuster-Side Demand Package Assertion Check for AI-Generated Liability Demand Letters
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.insurancebusinessmag.com/us/news/claims/why-claims-leaders-want-ai-to-automate-tasks-not-decisions-594081.aspx ; https://www.dwt.com/insights/2026/08/ai-generated-claims-become-litigation-pressure ; https://coverager.com/insurances-last-mile-problem-you-automated-everything-except-the-letter-that-gets-you-sued/
+- **Industry**: Finance
+- **Role**: Liability / Bodily Injury Claims Adjuster
+- **Workflow step**: On receiving a multi-page, AI-drafted third-party demand letter, the adjuster must separate the assertions that bear on coverage, liability, and damages (injury description, treatment dates, medical specials, time-limited policy-limits demand deadline) from narrative padding, and check each against the claim file, the policy, and the enclosed records. Claims Insurance Business quotes a director of claims describing adjusters now receiving roughly 14-page AI-written demands in which a single line may trigger coverage, and warning that a plausible but flawed AI answer can be accepted as fact. This step is distinct from the plaintiff-side medical chronology build.
+- **Proposed skill**: Given a demand letter as text, the claim file summary, the policy declarations, and the enclosed records index, produce a per-assertion table that marks each coverage-, liability-, or damages-bearing statement as supported, contradicted, or unsupported by a cited record page, flags any deadline or limits demand with its exact trigger language, and tags every inference as `[NEEDS REVIEW]` rather than resolving it.
+- **Novelty rationale**: Saturation check (skills.sh and claudskills listings, 2026-12-25): the insurance-claims skills found are generic claims-processing guides, and the claims AI tools surfaced (Tractable AI Subro, Verisk, Wisedocs) are triage products for carriers, not a per-assertion adjuster-side check on an AI-drafted demand. Caveat: the 14-page figure is a single practitioner's reported estimate; the broader pattern is corroborated only by vendor and law-firm commentary, so Medium rather than High.
+- **Added**: 2026-12-25
+
+## Signal: Brief Authority Proposition-Support Check Against Holding Text Before Filing
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.theregister.com/ai-and-ml/2026/10/16/new-online-tool-will-check-lawyers-sloppy-ai-written-briefs-since-they-cant-seem-to-be-bothered/5303589 ; https://www.lawnext.com/2025/12/clearbrief-launches-cite-check-report-to-give-law-firm-partners-an-audit-trail-against-ai-hallucinations.html ; https://tessl.io/registry/skills/github/openai/plugins/cite-check
+- **Industry**: Legal
+- **Role**: Litigation Associate / Paralegal (cite-check and brief review)
+- **Workflow step**: Confirming, for each authority cited in a brief, that the case actually supports the specific proposition it is cited for (the holding, quoted language, or the paragraph relied on), not merely that the case exists and is good law. Real case cited for a proposition it does not support is the second AI citation error category named in 2026 ABA guidance and is the one that is easiest to miss on a read-through.
+- **Proposed skill**: Given a draft brief's citation-proposition pairs and the supplied opinion text or excerpts with pinpoints, output one row per citation classifying the proposition as supported, partially supported, not supported, or not verifiable from supplied text, quoting the operative sentence and pinpoint, and marking any row lacking supplied source text as [NEEDS REVIEW] rather than inferring support.
+- **Novelty rationale**: Existence checkers (Clearbrief, LawDroid CiteCheck, CaseRead) and quote-fidelity checking are the common offerings. OpenAI's cite-check skill on the Tessl registry is the only listing found that claims a proposition-support check, so the step is not saturated on marketplaces (fewer than 3 listings). Distinct from the published ai-assertion-verification-log-builder (logs AI-generated assertions, does not test a cited authority's support) and from the queued Brief Quotation Fidelity signal (word-for-word quote matching). Scored Medium rather than High because a commercial product and a marketplace listing already address the step.
+- **Added**: 2026-12-26
