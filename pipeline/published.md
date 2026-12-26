@@ -169,3 +169,11 @@
 - **Source signal**: CECL Qualitative Overlay (Q-Factor) Documentation Narrative Drafter (pipeline/queue.md)
 - **Commit**: ff63f8a
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/23
+
+## contract-precedence-conflict-mapper
+- **Industry**: Legal
+- **Role**: Commercial Contracts Counsel / Contract Manager (SaaS and services)
+- **Published**: 2026-12-26
+- **Source signal**: Order-of-Precedence Conflict Map Across MSA, Order Form, DPA, and SLA (pipeline/queue.md)
+- **Commit**: a140963
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/41

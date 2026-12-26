@@ -598,7 +598,9 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Order-of-Precedence Conflict Map Across MSA, Order Form, DPA, and SLA
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
+- **Design attempts**: 1
+- **Last test result**: FAIL (2026-12-26) — see skills/legal/contract-precedence-conflict-mapper/tests/result.md. Scenario 1 criterion failed: matrix doesn't note category terms appearing in only one document (missing single-document-terms block in SKILL.md Instruction 3 / Output Format; README example shows the convention but SKILL.md doesn't require it). Also apply hardening note: test precedence-clause exception qualifiers (e.g. MSA §13's "except as permitted under Section 12") against the overriding document, adding a "Yes — validly modified under {doc, §#}" value to the Genuine Conflict? column. Re-run both scenarios in full after fixes.
 - **Strength**: Medium
 - **Source**: https://gc.ai/clauses/order-of-precedence.md ; https://www.sirion.ai/library/contract-clauses/contract-precedence/ ; https://claudemarketplaces.com/skills/anthropics/knowledge-work-plugins/review-contract
 - **Industry**: Legal
@@ -1248,4 +1250,40 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Workflow step**: Confirming, for each authority cited in a brief, that the case actually supports the specific proposition it is cited for (the holding, quoted language, or the paragraph relied on), not merely that the case exists and is good law. Real case cited for a proposition it does not support is the second AI citation error category named in 2026 ABA guidance and is the one that is easiest to miss on a read-through.
 - **Proposed skill**: Given a draft brief's citation-proposition pairs and the supplied opinion text or excerpts with pinpoints, output one row per citation classifying the proposition as supported, partially supported, not supported, or not verifiable from supplied text, quoting the operative sentence and pinpoint, and marking any row lacking supplied source text as [NEEDS REVIEW] rather than inferring support.
 - **Novelty rationale**: Existence checkers (Clearbrief, LawDroid CiteCheck, CaseRead) and quote-fidelity checking are the common offerings. OpenAI's cite-check skill on the Tessl registry is the only listing found that claims a proposition-support check, so the step is not saturated on marketplaces (fewer than 3 listings). Distinct from the published ai-assertion-verification-log-builder (logs AI-generated assertions, does not test a cited authority's support) and from the queued Brief Quotation Fidelity signal (word-for-word quote matching). Scored Medium rather than High because a commercial product and a marketplace listing already address the step.
+- **Added**: 2026-12-26
+
+## Signal: AI Meeting-Note Books-and-Records Classification and Retention Tagging for RIA and Broker-Dealer Client Calls
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.investmentnews.com/goria/technology/ai-meeting-notetakers-spark-hidden-compliance-risks-for-rias/266220 ; https://www.investmentnews.com/fintech/archive-intel-zocks-pair-up-to-tackle-ai-notetaker-compliance-gap/268050 ; https://www.getvoibe.com/resources/can-financial-advisors-use-ai-note-takers.md
+- **Industry**: Finance
+- **Role**: Chief Compliance Officer / Compliance Associate (RIA or dually registered firm)
+- **Workflow step**: After an AI notetaker produces a recording, transcript, and AI summary of a client meeting, deciding for each artifact whether it is a final books-and-records entry or a working draft, assigning the retention class (Rule 204-2 for RIAs; Rule 17a-4 and FINRA Rule 4511 for broker-dealers), and checking the summary against the transcript before it is filed. Sources describe firms as split on this classification, with most treating summaries as working drafts until finalized.
+- **Proposed skill**: Given a meeting metadata record, the AI summary, the transcript, and the firm's registration type and retention schedule, classify each artifact as working draft or final record, assign a retention class with the cited rule, flag summary statements not traceable to a transcript timestamp as `[NEEDS REVIEW]`, and output a filing-ready record log.
+- **Novelty rationale**: One marketplace-directed search (2026-12-26) for SKILL.md skills on AI meeting-note retention and books-and-records returned no Claude skill; results were vendor and law-firm guidance only. Distinct from the queued CRM Write-Back Gate (which governs CRM field writes, not records retention) and the Expert Call MNPI screener. Scored Medium rather than High because the classification question is unresolved across firms and the sources are mostly vendor-authored; the step is reverse-engineered from notetaker-compliance products (Archive Intel and Zocks, Fellow) and needs corroboration.
+- **Added**: 2026-12-26
+
+## Signal: Dual-CRM Pipeline Stage and Forecast-Category Normalization During HubSpot and Salesforce Coexistence
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://coefficient.io/case-study/procore-revops-cross-crm-dashboards ; https://blog.hubspot.com/sales/revops-software ; https://www.apollo.io/insights/how-to-combine-reporting-from-the-sales-platform-and-my-crm-for-better-insights
+- **Industry**: Technology
+- **Role**: RevOps Manager
+- **Workflow step**: While HubSpot and Salesforce run in parallel (mid-migration, or after an acquisition), mapping each system's pipeline stages and forecast categories onto one shared definition before building a combined pipeline report. Vendor sources describe teams reconciling the two systems side by side in spreadsheets, and note that AI layered over unnormalized stages produces fragmented recommendations.
+- **Proposed skill**: Given stage and forecast-category exports from both CRMs with stage-entry dates and the agreed canonical stage definitions, build a stage crosswalk; flag source stages that do not map one-to-one (for example, a stage that combines two canonical gates); count opportunities that land in different canonical stages across the two systems; and mark ambiguous mappings `[NEEDS REVIEW]` rather than assigning them.
+- **Novelty rationale**: One marketplace-directed search (2026-12-26) found HubSpot crm-operations and crm-integration listings. These cover single-platform pipeline setup and object-level entity mapping (company, person, deal, activity), not stage-level normalization across two CRMs. Distinct from the queued Campaign Touch-to-Opportunity attribution delta and the Opportunity-to-Invoice reconciler. Scored Medium because the pain is supported by vendor case studies rather than named practitioner testimony.
+- **Added**: 2026-12-26
+
+## Signal: Corporate-Family Entity Resolution for Law Firm Conflicts Check at Client Intake
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.intapp.com/blog/optimizing-law-firm-conflicts-checks-and-client-intake/ ; https://enterprisedna.co/resources/guides/law-automate-conflict-checks/ ; https://ibl.ai/solutions/legal/agent/conflicts-check-agent.md
+- **Industry**: Legal
+- **Role**: Conflicts Counsel / Firm Risk Manager (Intake Conflicts Analyst)
+- **Workflow step**: At new-matter intake, expanding the adverse and client party names into their corporate family (parents, subsidiaries, trade names, former names, and aliases) before running the conflicts search, then deciding whether each affiliate-only hit is a true conflict under firm policy. Vendor guides say string matching misses corporate families and that the final decision stays with a lawyer.
+- **Proposed skill**: Given the intake form (full legal names, aliases, state of incorporation, headquarters address), a corporate-family export (parents, subsidiaries, former names), and the firm's client and adverse-party database export, produce a conflicts hit list that shows the match path for each hit (exact, alias, affiliate, or former name) and marks each affiliate-only hit `[NEEDS REVIEW]` for the responsible attorney rather than clearing or blocking it.
+- **Novelty rationale**: One general web search (2026-12-26) surfaced no legal conflicts-check SKILL.md; the conflicts tools found were vendor product pages and guides. The queued Cross-Client Case Study Conflict Check covers confidentiality conflicts in consulting, not party-family matching at intake. Scored Medium because the entity-family gap is described by vendor guides, not yet by a named practitioner.
 - **Added**: 2026-12-26
