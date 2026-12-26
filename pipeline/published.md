@@ -19,6 +19,7 @@
 | 2026-12-23 | cost-takeout-savings-realization-reconciler | consulting | Cost Transformation Consultant / PMO Lead (Cost-Takeout Program) | https://github.com/Xeebs/grimoire/discussions/35 | |
 | 2026-12-24 | subprocessor-change-objection-deadline-calculator | legal | Privacy Counsel / Vendor Contracts Manager | https://github.com/Xeebs/grimoire/discussions/36 | |
 | 2026-12-25 | side-letter-mfn-election-scope-tracker | finance | Private Fund Counsel / Fund Compliance Manager | https://github.com/Xeebs/grimoire/discussions/37 | |
+| 2026-12-25 | reg-sp-breach-notice-deadline-calculator | finance | Chief Compliance Officer / Privacy Counsel (broker-dealer or registered investment adviser) | https://github.com/Xeebs/grimoire/discussions/38 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
