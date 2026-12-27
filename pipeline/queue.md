@@ -1313,3 +1313,39 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given a GP capital account statement or portfolio company valuation report, extract each holding's cost, fair value, and unrealized/realized amounts into a table with the statement page cited, reconcile the total to the statement's ending capital, and flag any line where cost and fair value appear interchangeable as `[NEEDS REVIEW]` rather than choosing one.
 - **Novelty rationale**: Marketplace check (WebSearch, 2026-12-26): the claudepluginhub "statement-auditor" listing (two mirrored copies) recomputes LP capital accounts from NAV pack components, which covers the roll-forward but not the cost-versus-fair-value basis question. Carta's extraction guides are product marketing, not skills. The valuation-basis misread is the specific undercovered detail. Scored Medium rather than High because the failure is described by vendors, not by a named practitioner; a second practitioner source would move it to High.
 - **Added**: 2026-12-26
+
+## Signal: Co-Termed Expansion Total-Versus-Incremental ARR Split for Quota Credit
+- **Type**: RESEARCH
+- **Status**: PUBLISHED
+- **Strength**: High
+- **Source**: https://community.gainsight.com/perspectives-from-gainsight-9/logging-mid-term-upsells-as-pro-rated-or-total-arr-17780 ; https://www.insightpartners.com/ideas/how-to-track-arr-quota-credit-for-non-standard-renewals-and-expansion/ ; https://community.hubspot.com/t/how-to-have-pro-rated-line-items-that-show-correct-mrr-arr-tcv/81404 ; https://trailhead.salesforce.com/trailblazer-community/feed/0D5KX00000mmf6d0AA
+- **Industry**: Technology
+- **Role**: RevOps Manager / Sales Compensation Analyst
+- **Workflow step**: When a mid-term upsell is co-termed to an existing renewal date, deciding what ARR to log (prorated amount versus full annualized value), keeping the renewal baseline equal to the contract value actually in force rather than the final-year value, and splitting total ARR from incremental ARR used for quota credit (for example, $120K to $180K is $180K total and $60K incremental). Practitioner community threads show teams disagreeing on the method, and a Salesforce CPQ thread describes renewal opportunities defaulting to final-year contract value, which distorts expansion and churn metrics.
+- **Proposed skill**: Given a renewal opportunity, its quote lines with term and segment index, and the prior-period ARR record, compute total ARR, incremental ARR, and renewal baseline separately for each co-termed expansion line, show the formula used, and flag as `[NEEDS REVIEW]` any line where the comp plan's quota-credit rule is not stated in the input rather than choosing a convention silently.
+- **Novelty rationale**: Marketplace check (WebSearch, 2026-12-27) found no Claude skill for co-term, proration, or incremental-ARR calculation on skills.sh, claudemarketplaces, or related directories; results were billing-platform and CRM-admin content. The gap is practitioner-documented: CRM community threads report ARR miscalculation on co-termed and multi-year lines, and the sources explicitly do not agree on the correct method, so the skill must surface the rule choice rather than assert one.
+- **Added**: 2026-12-27
+
+## Signal: Distributor Ship-and-Debit Claim Validation Against Resale Records Before Approval
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.pricefx.com/?p=3603 ; https://trailhead.salesforce.com/content/learn/modules/ship-and-debit-process-management/explore-the-ship-and-debit-lifecycle ; https://help.sap.com/saphelp_crm60/helpdata/en/f0/68bf331a4ab64aba020305d4a840bc/content.htm
+- **Industry**: Technology
+- **Role**: Channel Operations Manager / Partner Claims Analyst
+- **Workflow step**: Validating each distributor ship-and-debit claim line before approval: confirming the resale ship date falls within the agreement's validity window, the end customer and product ID match the claimed resale, the price difference matches the agreed special price, and the same resale is not claimed twice. Pricefx describes this validation as running through Excel and offline processes, which makes it slow and error-prone.
+- **Proposed skill**: Given a distributor claim file, the ship-and-debit agreement terms (special prices, validity dates, eligible customers), and the resale or point-of-sale export, check each claim line against each rule, mark it pass, fail, or `[NEEDS REVIEW]` with the rule and source row cited, and never approve a line whose resale record is missing.
+- **Novelty rationale**: Marketplace check (WebSearch, 2026-12-27) found no Claude skill for ship-and-debit or distributor claim validation; coverage is enterprise PRM documentation (Salesforce, SAP, Oracle, Siebel) with built-in rule checks. Scored Medium rather than High because the rule checks are productized by those vendors and the manual-pain account comes from a vendor blog, not a named practitioner. Distinct from the published MDF proof-of-performance validator, which checks marketing-fund evidence rather than price-difference resale claims.
+- **Added**: 2026-12-27
+
+## Signal: Portfolio-Wide Change-of-Control and Deemed-Assignment Clause Triage Across a Contract Set
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.harvey.ai/blog/change-of-control-clause ; https://www.harvey.ai/blog/assignment-clause ; https://www.mayerbrown.com/insights/publications/2026/06/portability-of-ai-compute-infrastructure-in-ai-acquisitions
+- **Industry**: Legal
+- **Role**: M&A Associate / Commercial Contracts Manager
+- **Workflow step**: Across a set of customer or vendor contracts in acquisition diligence or post-closing integration, finding every clause that a change of control or merger-by-operation-of-law can trigger, including deemed-assignment language buried in definitions, termination rights filed outside a section headed "Change of Control," and consent requirements in exhibits or amendments. Vendor and law-firm commentary warns that AI review scanning only the prime agreement misses cascading exhibit-level restrictions, and that heading-based search misses clauses.
+- **Proposed skill**: Given a set of contract texts with their amendments and exhibits, list each provision that a change of control, stock sale, or merger could trigger, with the section number, trigger type (consent, termination, deemed assignment, notice), and whether the trigger is express or inferred from the definition of "assignment"; mark any inferred trigger or missing amendment as `[NEEDS REVIEW]`.
+- **Novelty rationale**: Marketplace check (WebSearch, 2026-12-27): Anthropic's claude-for-legal ip-clause-review and knowledge-work-plugins review-contract cover assignment and change-of-control inside single-contract review, and a third-party contract-reviewer lists a change-of-control row. None is a portfolio-level tracker that reconciles deemed-assignment definitions and cross-document triggers across the set. Scored Medium: the failure pattern is documented in vendor and law-firm commentary, not by a named practitioner.
+- **Added**: 2026-12-27

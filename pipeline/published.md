@@ -23,6 +23,7 @@
 | 2026-12-26 | beneficial-ownership-chain-aggregator | finance | KYC / AML Analyst (Customer Due Diligence) | https://github.com/Xeebs/grimoire/discussions/39 | |
 | 2026-12-26 | management-fee-offset-reconciliation-auditor | finance | Private Equity Fund Controller / Fund Administration Accountant | https://github.com/Xeebs/grimoire/discussions/40 | |
 | 2026-12-27 | usage-overage-three-way-match-auditor | technology | SaaS Revenue Accountant / Billing Operations Manager | https://github.com/Xeebs/grimoire/discussions/42 | |
+| 2026-12-27 | co-termed-expansion-arr-splitter | technology | RevOps Manager / Sales Compensation Analyst | https://github.com/Xeebs/grimoire/discussions/43 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
