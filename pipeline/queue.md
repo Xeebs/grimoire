@@ -612,8 +612,10 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Usage-Based Overage Dispute Three-Way Match from Metering Events to Invoiced Lines
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
+- **Design attempts**: 2
+- **Last test result**: PASS (2026-12-26, attempt 3 of 3 — final allowed attempt) — see skills/technology/usage-overage-three-way-match-auditor/tests/result.md. Full fresh re-run of both scenarios, independent of the stale attempt-2 report: all criteria pass on both scenarios. Scenario 1 correctly catches the planted narrative-vs-data trap (claimed proration split vs. the actual gross 4,210.0 GB × $0.45 billing/tier-misapplication error), the duplicate-vs-gross-billing reversal distinction, the proration-ambiguity range, and the reconciliation mismatch. Scenario 2 correctly leaves the 7,500-minute Join 1 gap as `[NEEDS REVIEW: unexplained variance]` (no recorded_at field means the "no late-arriving events" narrative is unverifiable, not confirmed) while confirming the $37.24 rate-card cutover variance as conditional on that open residual. README portability and auditability both check out; all attempt-2 named failures plus the secondary fixes (recorded_at handling, $390/$383 residual framing, tiered-rate handling, sub-cent rounding rule, README duplicate-calls example and Join 2 headers) were specifically re-verified as resolved. Ready for Phase 6 (Publish).
 - **Source**: https://ordwaylabs.com/resources/glossary/what-is-a-dispute-in-saas-finance.md ; https://ustechautomations.com/resources/blog/saas-reconcile-usagebased-overage-billing-recipe-2026 ; https://www.zuora.com/guides/usage-based-pricing-is-breaking-your-back-office-heres-how-to-fix-it
 - **Industry**: Technology
 - **Role**: SaaS Revenue Accountant / Billing Operations Manager
@@ -1286,4 +1288,28 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Workflow step**: At new-matter intake, expanding the adverse and client party names into their corporate family (parents, subsidiaries, trade names, former names, and aliases) before running the conflicts search, then deciding whether each affiliate-only hit is a true conflict under firm policy. Vendor guides say string matching misses corporate families and that the final decision stays with a lawyer.
 - **Proposed skill**: Given the intake form (full legal names, aliases, state of incorporation, headquarters address), a corporate-family export (parents, subsidiaries, former names), and the firm's client and adverse-party database export, produce a conflicts hit list that shows the match path for each hit (exact, alias, affiliate, or former name) and marks each affiliate-only hit `[NEEDS REVIEW]` for the responsible attorney rather than clearing or blocking it.
 - **Novelty rationale**: One general web search (2026-12-26) surfaced no legal conflicts-check SKILL.md; the conflicts tools found were vendor product pages and guides. The queued Cross-Client Case Study Conflict Check covers confidentiality conflicts in consulting, not party-family matching at intake. Scored Medium because the entity-family gap is described by vendor guides, not yet by a named practitioner.
+- **Added**: 2026-12-26
+
+## Signal: Lease CPI Escalation Recalculation Against Clause-Stated Index, Floor, Cap, and Compounding Terms
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://rets.ai/blog/complex-lease-clauses-ai-misreads-most ; https://www.bls.gov/cpi/factsheets/escalation.htm
+- **Industry**: Legal
+- **Role**: Lease Administrator / Real Estate Paralegal
+- **Workflow step**: Recomputing each CPI-indexed rent step from the lease text: confirming the index series and base and comparison months, whether the floor and cap apply, and whether increases compound or run off the original base, then checking an AI-extracted escalation schedule against that recalculation before the rent roll or tenant notice is updated. A vendor writeup reports an extraction tool that returned a 3% fixed escalation for a lease that actually used CPI with a 2% floor and 5% cap, quietly substituting a market-typical figure.
+- **Proposed skill**: Given a lease's escalation clause text, the BLS index series values for the relevant months, and an AI-extracted rent schedule, recompute every escalation step under the clause's own definitions, flag each divergence as `[NEEDS REVIEW]` with the clause section cited, and refuse to fill in a floor, cap, or compounding rule the clause does not state.
+- **Novelty rationale**: Marketplace check (WebSearch, 2026-12-26): one listing, the A.CRE "CPI Escalation Calculator" (third-party, Apache-2.0 redistribution), covers the calculator math with floor and cap logic. No other lease-specific CPI listing surfaced; the construction "cwicr-escalation" listings are a different domain. The gap that remains is the extraction-vs-clause audit step, which the calculator does not perform on AI-extracted schedules. Scored Medium: lease-extraction products (rets.ai, LeasePilot) solve the extraction side, and the failure mode is documented only in a vendor source, not yet by a named practitioner.
+- **Added**: 2026-12-26
+
+## Signal: Fund Capital Account Statement Extraction Distinguishing Fair-Value NAV From Cost Basis for LP Reporting
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://v7labs.com/blog/fund-accounting-automation ; https://carta.com/blog/data-extraction-capital-account-statement/
+- **Industry**: Finance
+- **Role**: Fund Accountant / LP Reporting Analyst
+- **Workflow step**: Extracting per-investment cost, fair value, realized and unrealized gains, and ending capital from GP capital account statements and portfolio reports into LP-level reporting, and confirming each holding is carried on the right basis. A vendor source describes extraction logic trained on corporate filings misreading fund statements, such as treating acquisition cost as the current position when the holding is carried at fair value. RSM and Allvue advise explicit human ownership of every AI-assisted step.
+- **Proposed skill**: Given a GP capital account statement or portfolio company valuation report, extract each holding's cost, fair value, and unrealized/realized amounts into a table with the statement page cited, reconcile the total to the statement's ending capital, and flag any line where cost and fair value appear interchangeable as `[NEEDS REVIEW]` rather than choosing one.
+- **Novelty rationale**: Marketplace check (WebSearch, 2026-12-26): the claudepluginhub "statement-auditor" listing (two mirrored copies) recomputes LP capital accounts from NAV pack components, which covers the roll-forward but not the cost-versus-fair-value basis question. Carta's extraction guides are product marketing, not skills. The valuation-basis misread is the specific undercovered detail. Scored Medium rather than High because the failure is described by vendors, not by a named practitioner; a second practitioner source would move it to High.
 - **Added**: 2026-12-26

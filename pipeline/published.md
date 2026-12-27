@@ -22,6 +22,7 @@
 | 2026-12-25 | reg-sp-breach-notice-deadline-calculator | finance | Chief Compliance Officer / Privacy Counsel (broker-dealer or registered investment adviser) | https://github.com/Xeebs/grimoire/discussions/38 | |
 | 2026-12-26 | beneficial-ownership-chain-aggregator | finance | KYC / AML Analyst (Customer Due Diligence) | https://github.com/Xeebs/grimoire/discussions/39 | |
 | 2026-12-26 | management-fee-offset-reconciliation-auditor | finance | Private Equity Fund Controller / Fund Administration Accountant | https://github.com/Xeebs/grimoire/discussions/40 | |
+| 2026-12-27 | usage-overage-three-way-match-auditor | technology | SaaS Revenue Accountant / Billing Operations Manager | https://github.com/Xeebs/grimoire/discussions/42 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
