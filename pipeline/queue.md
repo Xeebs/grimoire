@@ -626,7 +626,8 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Form ADV Part 2A AI-Capability Claim Substantiation Gate
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
+- **Design attempts**: 2
 - **Strength**: Medium
 - **Source**: https://www.investmentnews.com/transformation/rias-flag-ai-risk-in-form-adv-more-often-than-they-admit-using-ai/269115 ; https://workwisesolutions.org/guides/form-adv-ai-disclosure-investment-advisers.html
 - **Industry**: Finance
@@ -1348,4 +1349,40 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Workflow step**: Across a set of customer or vendor contracts in acquisition diligence or post-closing integration, finding every clause that a change of control or merger-by-operation-of-law can trigger, including deemed-assignment language buried in definitions, termination rights filed outside a section headed "Change of Control," and consent requirements in exhibits or amendments. Vendor and law-firm commentary warns that AI review scanning only the prime agreement misses cascading exhibit-level restrictions, and that heading-based search misses clauses.
 - **Proposed skill**: Given a set of contract texts with their amendments and exhibits, list each provision that a change of control, stock sale, or merger could trigger, with the section number, trigger type (consent, termination, deemed assignment, notice), and whether the trigger is express or inferred from the definition of "assignment"; mark any inferred trigger or missing amendment as `[NEEDS REVIEW]`.
 - **Novelty rationale**: Marketplace check (WebSearch, 2026-12-27): Anthropic's claude-for-legal ip-clause-review and knowledge-work-plugins review-contract cover assignment and change-of-control inside single-contract review, and a third-party contract-reviewer lists a change-of-control row. None is a portfolio-level tracker that reconciles deemed-assignment definitions and cross-document triggers across the set. Scored Medium: the failure pattern is documented in vendor and law-firm commentary, not by a named practitioner.
+- **Added**: 2026-12-27
+
+## Signal: Level 3 Unobservable-Inputs Disclosure Table Tie-Out for Fund Schedule of Investments
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://clsbluesky.law.columbia.edu/2026/10/06/sec-issues-statement-on-fair-value-measurement-and-disclosure-considerations-for-private-assets/ ; https://carta.com/learn/private-funds/management/portfolio-management/soi/ ; https://support.carta.com/kb/guide/en/how-to-provide-level-3-unobservable-inputs-for-audited-financial-statements-mt8km8a9xA/Steps/3725171
+- **Industry**: Finance
+- **Role**: Fund Controller / Fund Accountant (Private Equity or Private Credit)
+- **Workflow step**: Assembling the quantitative Level 3 unobservable-inputs table (ASC 820 recurring fair value disclosure) for the fund schedule of investments and financial statements, tying each input range and weighted average to the valuation models, the SOI, and the audited statement notes, and checking Level 2 to Level 3 transfer explanations and that no Level 3 holding is omitted.
+- **Proposed skill**: Given the SOI export, the valuation memos or model outputs for each Level 3 position, and the prior-period disclosure table, produce a Level 3 input table (instrument, valuation technique, significant unobservable input, range, weighted average) that flags every position where a disclosed input cannot be traced to a named model cell or memo section as `[NEEDS REVIEW]`, flags Level 2 to Level 3 transfers lacking a stated reason, and lists any SOI position with no Level 3 entry. Name the skill along the lines of `level-3-input-disclosure-tie-out-auditor`.
+- **Novelty rationale**: The 2026 SEC staff statement (Sept 28, 2026) presses for tabular quantitative Level 3 inputs, weighted-average explanations, transfer reasons, and identification of omitted Level 3 investments, so the disclosure table is now a regulator-facing tie-out step. Marketplace check (WebSearch, 2026-12-27) for "level 3 / unobservable inputs / schedule of investments" skills on skills.sh, claudemarketplaces, and skilldb found no SKILL.md listings; existing `lbo-model-assumption-auditor` covers LBO model inputs, not fund-level Level 3 disclosure. Auditable framing: every disclosed input is cited to its model cell or memo section, and untraceable inputs are flagged rather than filled. Scored Medium: the gap is documented in regulator and administrator commentary (Carta SOI tooling) rather than a named practitioner complaint.
+- **Added**: 2026-12-27
+
+## Signal: SaaS Invoice-Line Taxability Classification for Bundled AI and Digital Products
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.bdo.com/insights/industries/technology/addressing-the-complexity-of-sales-tax-invoicing-for-software-companies ; https://www.anrok.com/resources/sales-tax-for-ai-companies-whats-taxable-and-whats-not ; https://inbusinessphx.com/?p=191259
+- **Industry**: Technology
+- **Role**: Indirect Tax Manager / SaaS Revenue Accountant
+- **Workflow step**: Assigning a taxability treatment to each line of a multi-state SaaS or AI-product invoice (subscription, usage, API credits, professional services, bundled data-processing components) against state rules where SaaS is taxable in some states (e.g., Texas data-processing rules) and not others (e.g., California), and deciding whether a bundled invoice must be split into separately priced lines to avoid taxing the whole invoice.
+- **Proposed skill**: Given the invoice line export (SKU, description, price, bill-to state), the product taxability matrix the team maintains, and any bundle definitions, classify each line as taxable, exempt, or split-required, cite the matrix row or state rule relied on, and flag `[NEEDS REVIEW]` for any state with no matrix entry, any AI or usage component whose taxability depends on how it is described, and any bundle where the unbundled price allocation is missing. Name the skill along the lines of `saas-invoice-line-taxability-classifier`.
+- **Novelty rationale**: No state has an AI-specific tax category, so the classification depends on how each line is described and bundled, which is exactly the step where an unverified AI classification fails silently. Marketplace check (WebSearch, 2026-12-27): the closest listing is claudskills `managing-sales-tax-compliance`, a general nexus and exemption skill that flags SaaS taxability for verification and does not do per-line invoice classification. TaxJar on tessl.io is an integration skill, not a classifier. Fewer than 3 specific listings, so not saturated. Auditable framing: each classification cites the matrix row or state rule it applies. Scored Medium: vendors (Avalara, Anrok, Thomson Reuters) solve the classification problem, and the failure pattern is documented in vendor and advisory commentary rather than a named practitioner.
+- **Added**: 2026-12-27
+
+## Signal: Cloud Marketplace Co-Sell Attributed-Revenue Reconciliation Against Deal Registrations and Billing
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-revenue-measurement-deal-attribution/ ; https://www.magentrix.com/blog/co-selling-complete-guide-b2b-channel-programs ; https://resources.rework.com/libraries/partnership-management/partner-attribution
+- **Industry**: Technology
+- **Role**: Partner Operations Manager / Channel Finance Analyst
+- **Workflow step**: After a co-sold deal closes through a cloud marketplace, allocating the marketplace-measured revenue and the vendor's attributed revenue to specific Partner Central opportunities and marketplace offers, and reconciling those allocations against deal registrations, marketplace billing or payout data, and the vendor's CRM, so that the same dollars are not claimed by the vendor rep, the cloud co-sell rep, and a system integrator.
+- **Proposed skill**: Given the marketplace revenue-attribution export, the Partner Central opportunity list with registration records, and the vendor CRM closed-won deals for the period, produce a per-opportunity allocation table that matches attributed revenue to offers and opportunities, flags any dollar amount claimed by more than one party as `[NEEDS REVIEW: double-count candidate]` with the conflicting record IDs, and flags attributed revenue with no matching opportunity or registration rather than assigning it. Name the skill along the lines of `marketplace-co-sell-attribution-reconciler`.
+- **Novelty rationale**: AWS's 2026 deal-level revenue attribution makes attributed revenue the basis for partner funding, and IDC estimates 10–20% of reported marketplace revenue may be double-counted, so the reconciliation is now a funding-relevant step. Marketplace check (WebSearch, 2026-12-27) for co-sell attribution or partner-deal reconciliation skills found only the 1Password marketplace skill, an AWS metering agent skill, and a general co-sell data listing, none of which reconcile attribution. The existing `partner-deal-registration-conflict-triager` covers duplicate registrations before channel approval, not post-close attributed-revenue allocation against marketplace billing, so the step is distinct. Auditable framing: every allocation cites the Partner Central opportunity ID and billing record it draws from. Scored Medium: the mechanism is documented by AWS and partner-tooling vendors, not a named practitioner complaint.
 - **Added**: 2026-12-27
