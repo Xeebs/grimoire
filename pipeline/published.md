@@ -182,3 +182,11 @@
 - **Source signal**: Order-of-Precedence Conflict Map Across MSA, Order Form, DPA, and SLA (pipeline/queue.md)
 - **Commit**: a140963
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/41
+
+## past-performance-claim-verifier
+- **Industry**: Consulting
+- **Role**: Proposal Manager / Engagement Manager (bid team)
+- **Published**: 2026-12-28
+- **Source signal**: Proposal Past-Performance and Client-Reference Claim Verification Before Bid Submission (pipeline/queue.md)
+- **Commit**: bedf4cc
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/47

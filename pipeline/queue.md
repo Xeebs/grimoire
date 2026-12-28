@@ -656,7 +656,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Proposal Past-Performance and Client-Reference Claim Verification Before Bid Submission
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
 - **Source**: https://www.kantiv.com/blog/ai-proposal-writing-aec-generic-ai-risk ; https://www.apm.org.uk/blog/when-ai-sounds-confident-but-gets-it-wrong-a-case-study-in-project-delivery/
 - **Industry**: Consulting
@@ -1464,3 +1464,27 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given an AI-drafted outbound email or sequence template plus the sending region and the product claims it cites, produce a compliance pre-send checklist that flags each performance or capability claim lacking a cited substantiation source, each EU-recipient AI-disclosure gap, and each missing opt-out or sender-identification element, marking unverifiable items `[NEEDS REVIEW]` rather than passing them, and emit a reviewer-log entry template.
 - **Novelty rationale**: Generic "AI SDR guardrails" content is widely published by sales-engagement vendors, but those are product-marketing guidance lists. The specific pre-send compliance-versus-quality split with claim-substantiation tracing is not a standard listing on the marketplaces checked by hand in this cycle; saturation was not exhaustively verified and must be re-checked by the skill-designer. Scored Medium: sourced from a vendor-authored guide, corroborated only by Apollo and Instantly governance pages, so not High.
 - **Added**: 2026-12-27
+
+## Signal: SaaS Mid-Contract Modification Classification and Deferred Revenue Rollforward Tie-Out
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.zenskar.com/blog/blog-mid-contract-modifications-revenue-recognition
+- **Industry**: Finance
+- **Role**: Revenue Accountant (SaaS Controller)
+- **Workflow step**: Classifying each mid-term upsell, downgrade, or blend-and-extend renewal as a separate contract, a prospective modification, or a cumulative catch-up under the ASC 606 modification guidance (ASC 606-10-25-10 to 25-13), then tying the resulting reallocation of remaining performance obligations to the deferred revenue rollforward and the billing schedule.
+- **Proposed skill**: Given the original order form, each amendment or order-form change, and the billing and deferred revenue schedules, classify each modification with its ASC 606 treatment and the contract section it rests on, recompute the post-modification allocation, and flag every rollforward variance or unsupported classification as `[NEEDS REVIEW]`.
+- **Novelty rationale**: Generic ASC 606 explainers and rev-rec tooling are common, but the reviewed sources locate the failure in the modification-classification step itself: vendor guides say classification errors compound silently in the deferred revenue schedule and that mid-term reallocation breaks spreadsheets. Evidence is vendor-sourced and the Deloitte-cited 23% audit-finding figure is unverified, so rated Medium. Marketplace saturation was not exhaustively checked; the skill-designer must run the full novelty check.
+- **Added**: 2026-12-28
+
+## Signal: Pre-E-Filing Format and Length Compliance Check Including Headings and Footnotes
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.lawfuel.com/why-court-filing-rules-make-legal-document-length-a-serious-compliance-issue/
+- **Industry**: Legal
+- **Role**: Litigation Paralegal (Appellate Coordinator)
+- **Workflow step**: Before e-filing a brief or motion, checking word or page count (counting headings and footnotes where the applicable court's rule requires), font, margins, and required non-AI certificates against the specific court's local rules and the assigned judge's standing orders, and confirming the counted document is the version actually being filed.
+- **Proposed skill**: Given the draft filing, the court's local rules, and the judge's standing orders as supplied, produce a rule-by-rule compliance checklist showing counted length under each applicable counting method, flag each failure or unresolvable rule as `[NEEDS REVIEW]` with its rule citation, and state that it cannot confirm rule versions that were not supplied.
+- **Novelty rationale**: The queue already holds a Judge-Specific AI Use Certification Check and a Court Deadline Computation signal, but neither covers length, formatting, and certificate compliance as a pre-filing gate; this signal explicitly excludes AI-use certification. Practitioner commentary describes clerk rejections of otherwise-correct filings for formatting or length, but the evidence is mainly vendor and commentary pieces, so rated Medium. Marketplace saturation was not exhaustively checked; the skill-designer must run the full novelty check.
+- **Added**: 2026-12-28
