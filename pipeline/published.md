@@ -26,6 +26,7 @@
 | 2026-12-27 | co-termed-expansion-arr-splitter | technology | RevOps Manager / Sales Compensation Analyst | https://github.com/Xeebs/grimoire/discussions/43 | |
 | 2026-12-27 | form-adv-ai-claim-substantiation-auditor | finance | Chief Compliance Officer / Investment Adviser Compliance Analyst (RIA) | https://github.com/Xeebs/grimoire/discussions/44 | |
 | 2026-12-27 | sar-narrative-field-consistency-auditor | finance | BSA/AML Compliance Analyst | https://github.com/Xeebs/grimoire/discussions/45 | |
+| 2026-12-28 | discovery-objection-specificity-auditor | legal | Litigation Associate / Discovery Attorney | https://github.com/Xeebs/grimoire/discussions/46 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
