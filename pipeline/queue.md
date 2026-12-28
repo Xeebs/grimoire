@@ -1488,3 +1488,41 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given the draft filing, the court's local rules, and the judge's standing orders as supplied, produce a rule-by-rule compliance checklist showing counted length under each applicable counting method, flag each failure or unresolvable rule as `[NEEDS REVIEW]` with its rule citation, and state that it cannot confirm rule versions that were not supplied.
 - **Novelty rationale**: The queue already holds a Judge-Specific AI Use Certification Check and a Court Deadline Computation signal, but neither covers length, formatting, and certificate compliance as a pre-filing gate; this signal explicitly excludes AI-use certification. Practitioner commentary describes clerk rejections of otherwise-correct filings for formatting or length, but the evidence is mainly vendor and commentary pieces, so rated Medium. Marketplace saturation was not exhaustively checked; the skill-designer must run the full novelty check.
 - **Added**: 2026-12-28
+
+## Signal: Reservation-of-Rights Letter Policy-Citation and Waiver-Risk Consistency Checker
+- **Type**: RESEARCH
+- **Status**: PUBLISHED
+- **Strength**: High
+- **Source**: https://www.americanbar.org/groups/litigation/committees/insurance-coverage/practice/2023/reservation-of-rights-letters/
+- **Industry**: Legal
+- **Role**: Insurance Coverage Counsel
+- **Workflow step**: Drafting or reviewing a reservation-of-rights (ROR) letter sent to a policyholder after a claim tender, confirming every reserved ground is tied to a specific cited policy provision and a specific known tender fact, rather than relying on boilerplate catch-all reservation language.
+- **Proposed skill**: Given the policy, the tender/complaint facts, and a draft or outline of reservations, produce (or audit) a ROR letter in which every reservation cites the specific policy section and tender fact that triggers it, flags any boilerplate catch-all reservation unsupported by a cited provision as a `[WAIVER RISK]`, and flags any policy provision implicated by the known facts that the draft omits.
+- **Novelty rationale**: ABA practitioner commentary describes courts rejecting boilerplate catch-all reservations and, in some jurisdictions, stripping coverage defenses when a ROR letter fails to identify the specific provisions and facts it relies on — a citation-discipline failure mode distinct from drafting-from-scratch. Marketplace search found only one close listing (a general "Coverage Opinion" skill producing a broad coverage opinion, not an ROR-specific waiver-risk audit against cited provisions and tender facts), so not saturated.
+- **Added**: 2026-12-28
+- **Published**: 2026-12-28 — https://github.com/Xeebs/grimoire/discussions/48
+- **Follow-up notes (non-blocking, for a future revision)**: QA passed with 4 improvement notes that did not block publish: (1) README Step 1 only flags provisions the draft letter cites, while SKILL.md Instruction 1 also flags standard provisions/defined terms referenced elsewhere in the input but not supplied (e.g. "your work," "products-completed operations hazard") — bring README into parity; (2) add a rule for non-reservation coverage-characterization statements (e.g. Scenario 2 Row 1, "This is a 'Wrongful Act'..."), which currently have no classification instruction; (3) the Context block's claim that "multiple state courts" have rejected boilerplate catch-alls is unsourced — attribute to a specific case/source or soften to "commonly reported as a risk"; (4) once (1) is fixed, Scenario 1's Exclusion (l) row should carry a `[NEEDS REVIEW: provision cited but text not supplied]` note for its undefined "your work" / "products-completed operations hazard" terms.
+
+## Signal: Documentary Letter of Credit Presentation Discrepancy Checker Against UCP 600/ISBP
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: High
+- **Source**: https://www.infosysbpm.com/blogs/financial-services/trade-finance-automation.html
+- **Industry**: Finance
+- **Role**: Trade Finance Documentary Credit Examiner
+- **Workflow step**: Checking a presentation document set (commercial invoice, bill of lading, packing list, certificate of origin, insurance certificate, etc.) against the letter of credit's stated terms and the UCP 600/ISBP rules within the presentation window, to flag discrepancies before the bank's response deadline.
+- **Proposed skill**: Given the credit terms and the presented documents, compare each document against the credit clause by clause, cite the specific UCP 600 article or ISBP paragraph behind each flagged discrepancy (date mismatch, amount variance, description inconsistency, missing endorsement/certificate), and distinguish high-confidence discrepancies from ambiguous ones that need examiner judgment, flagging the latter as `[NEEDS REVIEW]` rather than silently resolving them.
+- **Novelty rationale**: Industry sources (Infosys BPM, citing interviewed trade-finance experts) describe the emerging workflow as "AI performs first-level examination, qualified examiners validate" — a named examination step governed by its own citable rulebook (UCP 600 / ISBP), not yet mined in this queue. Marketplace search found only one matching tool (an LC document/discrepancy checker, indexed under two separate listing pages but appearing to be the same underlying skill), short of the 3+ needed for saturation.
+- **Added**: 2026-12-28
+
+## Signal: Intercompany Agreement-to-Functional-Analysis Consistency Checker for Transfer Pricing Documentation
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.bdo.ca/insights/ai-governance-in-transfer-pricing-how-to-create-defensible-documentation
+- **Industry**: Finance
+- **Role**: Transfer Pricing Analyst (International Tax)
+- **Workflow step**: Before finalizing a transfer pricing documentation set, checking that the functional, risk, and asset allocation stated in the governing intercompany agreement matches the functional analysis and DEMPE assessment narrative written in the transfer pricing study.
+- **Proposed skill**: Given the intercompany agreement and the paired transfer pricing study/functional analysis, flag every clause where the agreement's stated allocation of functions, risks, or assets diverges from the functional-analysis narrative, citing the specific agreement section and study section for each flagged mismatch, and mark any allocation the study asserts but the agreement does not support as `[NEEDS REVIEW]`.
+- **Novelty rationale**: Advisory-firm commentary (BDO, echoed by KPMG and Plante Moran) specifically names AI-drafted functional analyses and intercompany agreements falling out of sync as a recurring, tax-authority-scrutinized defensibility gap — a reverse-engineered product/advisory signal (Medium) rather than a direct practitioner complaint. Marketplace search found two general "transfer pricing documentation/policy design" skills, but neither performs this specific agreement-vs-functional-analysis consistency check, so not saturated for this angle.
+- **Added**: 2026-12-28

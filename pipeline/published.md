@@ -27,6 +27,7 @@
 | 2026-12-27 | form-adv-ai-claim-substantiation-auditor | finance | Chief Compliance Officer / Investment Adviser Compliance Analyst (RIA) | https://github.com/Xeebs/grimoire/discussions/44 | |
 | 2026-12-27 | sar-narrative-field-consistency-auditor | finance | BSA/AML Compliance Analyst | https://github.com/Xeebs/grimoire/discussions/45 | |
 | 2026-12-28 | discovery-objection-specificity-auditor | legal | Litigation Associate / Discovery Attorney | https://github.com/Xeebs/grimoire/discussions/46 | |
+| 2026-12-28 | ror-letter-waiver-risk-auditor | legal | Insurance Coverage Counsel | https://github.com/Xeebs/grimoire/discussions/48 | Non-blocking follow-ups from QA (see pipeline/queue.md signal "Reservation-of-Rights Letter Policy-Citation and Waiver-Risk Consistency Checker"): (1) README Step 1 should also flag referenced-but-unsupplied defined terms, matching SKILL.md Instruction 1; (2) add a rule for non-reservation coverage-characterization statements (e.g. Scenario 2 Row 1); (3) source or soften the Context block's "multiple state courts" case-law assertion; (4) once (1) lands, Scenario 1's Exclusion (l) row should carry the undefined-term NEEDS REVIEW note. |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
