@@ -192,3 +192,11 @@
 - **Source signal**: Proposal Past-Performance and Client-Reference Claim Verification Before Bid Submission (pipeline/queue.md)
 - **Commit**: bedf4cc
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/47
+
+## deposition-errata-tie-out-auditor
+- **Industry**: Legal
+- **Role**: Litigation Paralegal / Deposition Summary Associate
+- **Published**: 2026-12-29
+- **Source signal**: Deposition Errata Sheet Change Log Tie-Out to Original Transcript and FRCP 30(e) Deadline (pipeline/queue.md)
+- **Commit**: 062d268
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/50
