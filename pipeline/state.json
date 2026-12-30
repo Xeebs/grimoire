@@ -2,10 +2,10 @@
   "current_phase": "FEEDBACK_CHECK",
   "active_skill": null,
   "active_industry": null,
-  "last_cycle": "2026-12-30T00:15:42Z",
-  "last_research": "2026-12-30T01:16:55Z",
-  "last_publish": "2026-12-30T06:16:55Z",
-  "cycle_count": 52,
+  "last_cycle": "2026-12-30T07:00:00Z",
+  "last_research": "2026-12-30T08:05:00Z",
+  "last_publish": "2026-12-30T09:00:00Z",
+  "cycle_count": 53,
   "rate_limit_hit": false,
-  "notes": "Phase 6 (Publish) complete: outside-basis-capital-account-reconciler published for finance. gh auth confirmed as Xeebs. Re-read SKILL.md/README.md/tests/result.md: verdict PASS, all 6 quality criteria met (Novel, Specific, Industry-grounded, Tested — 15/15 + 8/8 criteria across both scenarios, Dual-format, Auditable — both Auditability checks pass). Applied one minimal, low-risk copy fix from the quality-auditor's non-blocking note before committing: reworded the Section 731(a)(1) negative-basis flag language in both SKILL.md and README.md (was backwards — '... or unrecognized gain under Section 731(a)(1) ...' now '... or gain under Section 731(a)(1) that would require recognition if the basis figure is correct ...'); this does not touch any tested flag marker, formula, citation rule, or section structure, so the PASS verdict still holds. Left the other two non-blocking notes (README example not demonstrating the 743(b)/negative-basis flags; no citation link for Carta/Formidium claims) untouched as genuinely non-blocking. Committed as 0aa0c32 and pushed to origin main. Created GitHub Discussion in Announcements category: https://github.com/Xeebs/grimoire/discussions/52. Sent push notification (desktop only; Remote Control inactive so mobile push did not go out). Logged to pipeline/published.md and marked the queue.md signal status: PUBLISHED. current_phase advanced to FEEDBACK_CHECK for the next heartbeat firing."
+  "notes": "Phase 6 (Publish) complete: borrowing-base-certificate-tie-out-auditor published for finance. gh auth confirmed as Xeebs. Re-read SKILL.md/README.md/tests/result.md: verdict PASS, all 6 quality criteria met (Novel, Specific, Industry-grounded, Tested — all criteria pass across both scenarios including the required Auditability criterion, Dual-format, Auditable — both Auditability checks pass with section citations and no silent defaulting of missing data/ambiguous terms). Naming convention confirmed compliant ({object}-{agent-noun} ending in -auditor). No fixes needed before publish. Committed as d9d3c6e and pushed to origin main. Created GitHub Discussion in Announcements category via GraphQL createDiscussion mutation (gh CLI has no native `discussion` subcommand on this host): https://github.com/Xeebs/grimoire/discussions/53. Push notification: no push-notification tool/channel was available in this session (no notify tool, no active Remote Control/desktop session found via available tools), so none was sent this cycle — flagging for a human to check notification wiring. Logged to pipeline/published.md and marked the queue.md signal status: PUBLISHED. current_phase advanced to FEEDBACK_CHECK for the next heartbeat firing."
 }

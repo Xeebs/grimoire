@@ -694,7 +694,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Borrowing Base Certificate Recomputation and Line-by-Line Tie-Out to AR Aging Under Credit Agreement Eligibility Definitions
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
 - **Source**: https://workwisesolutions.org/guides/ai-asset-based-lending.html ; https://www.wallstreetprep.com/knowledge/borrowing-base/
 - **Industry**: Finance
@@ -1733,3 +1733,39 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given the credit agreement PIK and margin provisions, the borrower's PIK election notices, and the period-by-period interest accrual schedule (cash and PIK components, margin, reference rate), recompute the permitted PIK share each period, test the booked capitalization and cash-pay split against the caps and floors, and output a period table with each breach or unverifiable term marked `[NEEDS REVIEW]` and cited to its credit agreement section.
 - **Novelty rationale**: Marketplace check (2026-12-29, WebSearch of claudskills, skills.sh, claudemarketplaces): no listing found for PIK capitalization-cap testing. Nearest existing queue entries cover syndicated-loan interest allocation from agent notices and loan covenant spreading, neither of which tests PIK capitalization limits or cash-pay floors. Sources are law-firm and asset-manager commentary rather than a named practitioner's workflow, so scored Medium.
 - **Added**: 2026-12-29
+
+## Signal: Withholding Certificate Validity and Treaty-Claim TIN Completeness Check Before Payment Release
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://fintech.global/2026/06/30/expired-w-8-forms-could-be-costing-firms-millions/
+- **Industry**: Finance
+- **Role**: Withholding Tax Analyst / Tax Operations Analyst at a bank, fund administrator, or broker-dealer
+- **Workflow step**: Before releasing a payment to a foreign payee, checking each Form W-8BEN, W-8BEN-E, or W-8ECI on file for (a) signature date and three-year validity window, (b) a U.S. TIN where a treaty rate is claimed, (c) change-of-circumstance triggers that void the form early, and (d) whether the applied withholding rate matches the treaty article cited on the form.
+- **Proposed skill**: Given the payee's withholding certificate, the payment instruction, and the treaty rate table, output a per-payee validity and rate-match table in which each lapsed form, missing U.S. TIN, or treaty-article mismatch is flagged `[NEEDS REVIEW]` with the certificate line or part cited.
+- **Novelty rationale**: Marketplace check (2026-12-30, WebSearch of skills.sh and claude-skill directories): the only W-8 listings found are ABBYY document-extraction skills, which extract fields and do not test validity or rate match, plus an unrelated US individual tax-return assistant. No listing validates lapse and treaty-rate match. The source is a vendor warning (Comply Exchange via Fintech Global) and the IRS instruction text was not fetched line by line, so the signal is scored Medium rather than High. Partial overlap with the queued KYC Periodic Refresh Missing-Document and Currency Gap Tracker, but that entry covers customer KYC documents, not tax withholding certificates and rate logic.
+- **Added**: 2026-12-30
+
+## Signal: Redaction Log Reason-Code and Metadata Completeness Sweep Under AI-Use Protective Orders
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://news.bgov.com/us-law-week/judges-public-ai-bans-during-discovery-zero-in-on-privacy-risk
+- **Industry**: Legal
+- **Role**: E-Discovery Paralegal / Litigation Support Specialist
+- **Workflow step**: Before a production volume is released, reconciling each redacted document's redaction log entry (document ID, page or location, information type, and legal basis such as PII, privilege, or a protective-order term) against the redaction boxes actually applied, and sweeping the text layer, document metadata, and comments for the same protected content, including a check that no produced material was routed through a public AI tool in breach of the order.
+- **Proposed skill**: Given the production load file, the redaction log, and the governing protective order's AI-use and confidentiality terms, output a log-to-document tie-out in which each unlogged redaction, unsupported legal basis, or residual metadata hit is flagged `[NEEDS REVIEW]` and cited to the Bates range and order paragraph.
+- **Novelty rationale**: Marketplace check (2026-12-30, WebSearch of skills.sh and claudemarketplaces): no redaction-log skill found. The closest Anthropic claude-for-legal listings are a privilege-log review skill and a chronology skill, neither of which reconciles redaction boxes or metadata layers. Scored Medium because the practitioner pain is documented mainly by e-discovery vendors (CivicPlus, DISCO, Casepoint, Logikcull), and the 2026 Jeffries v. Harcros AI-restriction order is reported through Bloomberg Government and a Paul Weiss note rather than a practitioner account. Distinct from the queued E-Discovery Privilege Log Generator, which covers withheld-document logs, not produced-document redactions.
+- **Added**: 2026-12-30
+
+## Signal: Consulting Deck Export Confidentiality Leakage Check Across Notes, Properties, Links, and Embedded Charts
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://enterprisedna.co/resources/guides/consulting-automate-client-document-redaction
+- **Industry**: Consulting
+- **Role**: Engagement Manager / Knowledge Management Lead at a management consulting firm
+- **Workflow step**: Before a client-facing deck or its .pptx source is sent, sweeping for client names, project code names, and identifying job titles not only on slide faces but also in speaker notes, document properties (author, company), comments, hidden slides, hyperlink targets, and the workbook embedded behind each chart, then confirming the client-facing and internal versions differ only where intended.
+- **Proposed skill**: Given the outgoing .pptx and a client-identifier list for the engagement, output a leakage table listing every hit by layer (slide text, notes, properties, links, embedded chart data, hidden slides), with each hit flagged `[NEEDS REVIEW]` where the identifier is indirect (for example, a job title) and cited by slide number.
+- **Novelty rationale**: Marketplace check (2026-12-30, WebSearch of Claude skill and pptx skill directories): the pptx-toolkit listing audits slide counts, hidden slides, and notes presence, not client identifiers, and the Anthropic pptx skill exposes the XML but ships no redaction check. No listing covers client-identifier leakage across layers. Scored Medium because the sources are vendor guides (Enterprise DNA, Elephas, Scand case study) and Microsoft's Document Inspector already covers part of the metadata layer. Distinct from the queued Cross-Client Case Study and Credential Reuse Confidentiality Conflict Check, which covers reuse of credentials across clients rather than leakage inside one file.
+- **Added**: 2026-12-30

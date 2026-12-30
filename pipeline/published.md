@@ -31,6 +31,7 @@
 | 2026-12-29 | multi-exchange-1099-da-reconciler | finance | Tax Preparer / CPA (individual and small-business crypto clients), Wealth Advisor | https://github.com/Xeebs/grimoire/discussions/49 | Non-blocking advisories from QA (see pipeline/queue.md): (1) Step 6.2 lot-balance check doesn't specify whether in-kind (BTC/ETH-denominated) fees reduce lot quantity; (2) Step 5 doesn't cover a blank acquisition date with no transfer-in; (3) Step 6.2 doesn't note that a lot shortfall can cascade into a later disposition under FIFO; (4) README prompt still drifts from SKILL.md on the partial-match label wording, the CP2000 factual-observation-only constraint, and Section 3 count placement. |
 | 2026-12-29 | hts-classification-memo-drafter | finance | Licensed Customs Broker / Trade Compliance Manager | https://github.com/Xeebs/grimoire/discussions/51 | |
 | 2026-12-30 | outside-basis-capital-account-reconciler | finance | Fund Tax Manager / Fund Accountant (K-1 Preparation) | https://github.com/Xeebs/grimoire/discussions/52 | |
+| 2026-12-30 | borrowing-base-certificate-tie-out-auditor | finance | ABL Portfolio Analyst / Lender Monitoring Analyst | https://github.com/Xeebs/grimoire/discussions/53 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
