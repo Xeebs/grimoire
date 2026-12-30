@@ -2,10 +2,10 @@
   "current_phase": "FEEDBACK_CHECK",
   "active_skill": null,
   "active_industry": null,
-  "last_cycle": "2026-12-29T23:17:16Z",
-  "last_research": "2026-12-29T18:05:00Z",
-  "last_publish": "2026-12-29T23:17:16Z",
-  "cycle_count": 51,
+  "last_cycle": "2026-12-30T00:15:42Z",
+  "last_research": "2026-12-30T01:16:55Z",
+  "last_publish": "2026-12-30T06:16:55Z",
+  "cycle_count": 52,
   "rate_limit_hit": false,
-  "notes": "Phase 6 (Publish) complete for 'hts-classification-memo-drafter' (finance). Final quality gate re-verified: PASS on both scenarios (12/12, 11/11), SKILL.md/README.md dual-format consistency confirmed, Auditability criterion met. Committed and pushed to Xeebs/grimoire main (commit dc9b408). GitHub Discussion announcement created in Announcements category: https://github.com/Xeebs/grimoire/discussions/51. Logged to pipeline/published.md. Signal marked status: PUBLISHED in pipeline/queue.md. Push notification step could not be completed — no notification tool/mechanism (MCP tool, notify-send, or configured hook) was available in this environment; flagging for a human to set one up if the step is meant to be automated. current_phase advanced to FEEDBACK_CHECK for the next heartbeat firing."
+  "notes": "Phase 6 (Publish) complete: outside-basis-capital-account-reconciler published for finance. gh auth confirmed as Xeebs. Re-read SKILL.md/README.md/tests/result.md: verdict PASS, all 6 quality criteria met (Novel, Specific, Industry-grounded, Tested — 15/15 + 8/8 criteria across both scenarios, Dual-format, Auditable — both Auditability checks pass). Applied one minimal, low-risk copy fix from the quality-auditor's non-blocking note before committing: reworded the Section 731(a)(1) negative-basis flag language in both SKILL.md and README.md (was backwards — '... or unrecognized gain under Section 731(a)(1) ...' now '... or gain under Section 731(a)(1) that would require recognition if the basis figure is correct ...'); this does not touch any tested flag marker, formula, citation rule, or section structure, so the PASS verdict still holds. Left the other two non-blocking notes (README example not demonstrating the 743(b)/negative-basis flags; no citation link for Carta/Formidium claims) untouched as genuinely non-blocking. Committed as 0aa0c32 and pushed to origin main. Created GitHub Discussion in Announcements category: https://github.com/Xeebs/grimoire/discussions/52. Sent push notification (desktop only; Remote Control inactive so mobile push did not go out). Logged to pipeline/published.md and marked the queue.md signal status: PUBLISHED. current_phase advanced to FEEDBACK_CHECK for the next heartbeat firing."
 }

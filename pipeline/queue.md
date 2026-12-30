@@ -681,7 +681,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 
 ## Signal: Partner Outside Basis vs Tax-Basis Capital Account Reconciliation Across Master-Feeder and Blocker Entities for K-1 Preparation
 - **Type**: RESEARCH
-- **Status**: UNWORKED
+- **Status**: PUBLISHED
 - **Strength**: Medium
 - **Source**: https://carta.com/blog/fund-tax-complexity/ ; https://formidium.com/blogs/ai-enabled-fund-tax-automation-k1-form-1065 ; https://www.irs.gov/instructions/i1065sk1/ch01.html
 - **Industry**: Finance
@@ -690,6 +690,7 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Proposed skill**: Given the partner capital account roll-forward, the partnership liability allocation schedule, any Section 754/743(b) adjustment schedule, and the blocker-entity K-1s, reconcile each LP's outside basis and capital account, flag any negative outside basis or unexplained M-2 difference, and mark every value lacking a source document as `[NEEDS REVIEW]` for CPA sign-off.
 - **Novelty rationale**: Checked skills.sh, claudskills.com, and playbooks.com on 2026-12-17. Found three listings that touch this step (a babysitter k1-generator aimed at venture funds, a preparing-k1-and-tax-reporting-packages skill whose capital-reporting step is marked VERIFY, and an analyzing-partnership-tax-structures skill with a basis-sum check). None is a specific, verified outside-basis-to-capital-account reconciler for blocker and master-feeder layering, so it is not saturated, but the step is partly served by generic listings, which is why it scores Medium rather than High.
 - **Added**: 2026-12-17
+- **Design attempts**: 1 (FAIL on 2026-12-29 — see skills/finance/outside-basis-capital-account-reconciler/tests/result.md: Step 6 formula wrongly folds Section 743(b), a silently-resolved 743(b) ambiguity, a transferee-layer and structure-consistency gap, missing-M-2 flag, README sign error, and an unsupported "IRS-flagged error" claim)
 
 ## Signal: Borrowing Base Certificate Recomputation and Line-by-Line Tie-Out to AR Aging Under Credit Agreement Eligibility Definitions
 - **Type**: RESEARCH
@@ -1695,4 +1696,40 @@ Signals are listed in order of priority. The autonomous agent works top-to-botto
 - **Workflow step**: Before an AI-generated validation notice or AI voice or text agent script is released, checking that the consumer-specific figures (balance, itemization, creditor name, dispute deadline) match the current account ledger and that the notice timing falls within the five-day window after the initial communication
 - **Proposed skill**: Given an account ledger snapshot, the drafted validation notice or agent script, and the send date, verify each consumer-specific field against the ledger, check the Regulation F model-notice elements (12 CFR 1006.34) and the initial-communication timing, and flag any stale, missing, or unverifiable field as a blocking [NEEDS REVIEW] item rather than letting it pass.
 - **Novelty rationale**: Compliance vendor material says the most common Reg F enforcement finding is validation-notice defects (missing fields, formatting errors, late delivery, itemization errors), and ACA International (June 2026) reports AI agents acting on outdated client data. Marketplace check (2026-12-29): searches of skills.sh, claudemarketplaces, and skilldb returned no Claude skill for Regulation F validation notices. Evidence on the AI-specific stale-data failure is vendor-sourced and hypothetical, so the score is Medium, not High.
+- **Added**: 2026-12-29
+
+## Signal: Three-Way Sales Forecast Reconciliation Across Rep Commit Sheets, Manager Roll-Up, and CRM Forecast Tab
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.cxtoday.com/marketing-sales-technology/predictive-revenue-modelling/ ; https://revenuegrid.com/?p=63058
+- **Industry**: Technology
+- **Role**: RevOps Manager / Sales Operations Manager (Forecast Call Preparation)
+- **Workflow step**: Before the weekly forecast call, reconciling three competing numbers for the same quarter: each rep's commit spreadsheet, the sales manager's roll-up, and the CRM forecast-category totals. Identifying each deal where the three disagree on stage, amount, close date, or commit status, and classifying the gap as a timing, amount, or category mismatch that needs a rep or manager decision.
+- **Proposed skill**: Given the rep commit exports, the manager roll-up sheet, and the CRM opportunity export with forecast category and close date, produce a deal-level three-way match table that flags every disagreement by field, lists the sources that disagree, and marks unresolved items as `[NEEDS REVIEW]` for the forecast owner instead of picking a winning number silently.
+- **Novelty rationale**: Marketplace check (2026-12-29, WebSearch of skills.sh, claudemarketplaces, claudepluginhub, playbooks): listings cover forecast generation (Anthropic knowledge-work `forecast`, sales-forecast-builder, commercial-forecaster) and commit-leakage tracking, but none reconciles rep-submitted numbers against a manager roll-up and the CRM forecast tab. Vendor sources (CXToday, RevGrid) report teams keep a separate "real" forecast in a spreadsheet even when a predictive tool is mandated, which is a trust gap rather than a capability gap. Evidence is vendor-authored, so scored Medium.
+- **Added**: 2026-12-29
+
+## Signal: CPQ Draft Quote Validation Against Live Price-Book Effective Dates and Retired Discounts
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://venturebeat.com/business/ai-agents-can-draft-a-quote-in-seconds-whether-it-holds-up-depends-on-enterprise-cpq ; https://www.vincentschmalbach.com/how-to-prevent-ai-quote-errors-when-pricing-changes/
+- **Industry**: Technology
+- **Role**: Deal Desk Analyst / Sales Operations Manager (Quote-to-Cash)
+- **Workflow step**: Before an AI-drafted quote is sent to a buyer, checking each line's SKU, unit price, and discount against the price book's effective dates and the current discount schedule, to catch a discount the deal desk retired last quarter, a price-list change made after drafting began, or an item with no eligible price for the account's region and currency.
+- **Proposed skill**: Given the drafted quote lines (SKU, quantity, unit price, discount, term), the price-book export with effective start and end dates, and the current discount schedule, check every line against its effective window and approved discount, and return a line-by-line pass/fail table. Any line that fails, or whose validity cannot be confirmed from the export, is flagged as `[NEEDS REVIEW]` rather than corrected silently.
+- **Novelty rationale**: Marketplace check (2026-12-29, WebSearch of skills.sh, claudskills.com, skills.rest, claudemarketplaces): CPQ listings cover quote building, architecture, and test automation, and a paid Salesforce CPQ skill mentions pricing schedules, but no listing validates a drafted quote against price-book effective dates or retired discounts. Distinct from deal-exception-packet-builder, which packages off-policy terms for approval rather than checking price-book currency. Evidence is vendor and practitioner-blog sourced, so scored Medium.
+- **Added**: 2026-12-29
+
+## Signal: Private Credit PIK Accrual Capitalization-Cap and Cash-Pay-Floor Compliance Check
+- **Type**: RESEARCH
+- **Status**: UNWORKED
+- **Strength**: Medium
+- **Source**: https://www.mayerbrown.com/en/insights/publications/2026/08/payment-in-kind-interest-in-fund-finance-transactions ; https://www.proskauer.com/insights/get-pdf/26344
+- **Industry**: Finance
+- **Role**: Private Credit Fund Accountant / Loan Administrator
+- **Workflow step**: Each accrual period for a PIK-toggle loan, checking the PIK portion booked against the credit agreement's capitalization limit (for example, a maximum share of margin accrual that may be capitalized) and minimum cash-pay floor, confirming the elected PIK toggle matches the borrower's notice, and flagging any period where the capitalized amount breaches the cap or where a rate reset changes the margin base without a recalculation.
+- **Proposed skill**: Given the credit agreement PIK and margin provisions, the borrower's PIK election notices, and the period-by-period interest accrual schedule (cash and PIK components, margin, reference rate), recompute the permitted PIK share each period, test the booked capitalization and cash-pay split against the caps and floors, and output a period table with each breach or unverifiable term marked `[NEEDS REVIEW]` and cited to its credit agreement section.
+- **Novelty rationale**: Marketplace check (2026-12-29, WebSearch of claudskills, skills.sh, claudemarketplaces): no listing found for PIK capitalization-cap testing. Nearest existing queue entries cover syndicated-loan interest allocation from agent notices and loan covenant spreading, neither of which tests PIK capitalization limits or cash-pay floors. Sources are law-firm and asset-manager commentary rather than a named practitioner's workflow, so scored Medium.
 - **Added**: 2026-12-29
