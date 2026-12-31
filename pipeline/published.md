@@ -32,6 +32,10 @@
 | 2026-12-29 | hts-classification-memo-drafter | finance | Licensed Customs Broker / Trade Compliance Manager | https://github.com/Xeebs/grimoire/discussions/51 | |
 | 2026-12-30 | outside-basis-capital-account-reconciler | finance | Fund Tax Manager / Fund Accountant (K-1 Preparation) | https://github.com/Xeebs/grimoire/discussions/52 | |
 | 2026-12-30 | borrowing-base-certificate-tie-out-auditor | finance | ABL Portfolio Analyst / Lender Monitoring Analyst | https://github.com/Xeebs/grimoire/discussions/53 | |
+| 2026-12-30 | cross-brokerage-wash-sale-reconciler | finance | Tax Preparer / CPA preparing individual returns with multiple brokerage accounts | https://github.com/Xeebs/grimoire/discussions/54 | |
+| 2026-12-30 | discovery-deficiency-verification-auditor | legal | Litigation Associate / Discovery Counsel (with supervising partner sign-off) | https://github.com/Xeebs/grimoire/discussions/55 | |
+| 2026-12-31 | medical-chronology-gap-auditor | legal | Personal Injury Paralegal (Plaintiff Demand Preparation) | https://github.com/Xeebs/grimoire/discussions/56 | |
+| 2026-12-31 | engagement-material-ai-permissibility-gate | consulting | Engagement Manager / Consulting Associate (Knowledge Management and Data Security Liaison) | https://github.com/Xeebs/grimoire/discussions/57 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
