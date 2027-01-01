@@ -36,6 +36,7 @@
 | 2026-12-30 | discovery-deficiency-verification-auditor | legal | Litigation Associate / Discovery Counsel (with supervising partner sign-off) | https://github.com/Xeebs/grimoire/discussions/55 | |
 | 2026-12-31 | medical-chronology-gap-auditor | legal | Personal Injury Paralegal (Plaintiff Demand Preparation) | https://github.com/Xeebs/grimoire/discussions/56 | |
 | 2026-12-31 | engagement-material-ai-permissibility-gate | consulting | Engagement Manager / Consulting Associate (Knowledge Management and Data Security Liaison) | https://github.com/Xeebs/grimoire/discussions/57 | |
+| 2026-12-31 | account-ownership-collision-triager | technology | RevOps Manager / Sales Operations Manager (Territory and Account Ownership) | https://github.com/Xeebs/grimoire/discussions/58 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
