@@ -37,6 +37,9 @@
 | 2026-12-31 | medical-chronology-gap-auditor | legal | Personal Injury Paralegal (Plaintiff Demand Preparation) | https://github.com/Xeebs/grimoire/discussions/56 | |
 | 2026-12-31 | engagement-material-ai-permissibility-gate | consulting | Engagement Manager / Consulting Associate (Knowledge Management and Data Security Liaison) | https://github.com/Xeebs/grimoire/discussions/57 | |
 | 2026-12-31 | account-ownership-collision-triager | technology | RevOps Manager / Sales Operations Manager (Territory and Account Ownership) | https://github.com/Xeebs/grimoire/discussions/58 | |
+| 2027-01-01 | cash-forecast-timing-variance-attributor | finance | Treasury Analyst / FP&A Cash Forecasting Analyst | https://github.com/Xeebs/grimoire/discussions/60 | |
+| 2027-01-01 | proof-of-claim-reconciliation-triager | legal | Bankruptcy Claims Agent / Restructuring Paralegal (Chapter 11 Claims Reconciliation) | https://github.com/Xeebs/grimoire/discussions/61 | |
+| 2027-01-02 | screening-alert-disposition-drafter | finance | AML/BSA Compliance Analyst (Sanctions and Watchlist Alert Investigation) | https://github.com/Xeebs/grimoire/discussions/62 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
@@ -208,3 +211,11 @@
 - **Source signal**: Deposition Errata Sheet Change Log Tie-Out to Original Transcript and FRCP 30(e) Deadline (pipeline/queue.md)
 - **Commit**: 062d268
 - **Discussion**: https://github.com/Xeebs/grimoire/discussions/50
+
+## training-data-license-provenance-memo-drafter
+- **Industry**: Legal
+- **Role**: M&A Associate / Diligence Counsel (buy-side, tech and PE transactions)
+- **Published**: 2027-01-01
+- **Source signal**: AI Training-Data and Model-IP Provenance Diligence Memo for M&A Targets (pipeline/queue.md)
+- **Commit**: b46b911
+- **Discussion**: https://github.com/Xeebs/grimoire/discussions/59
