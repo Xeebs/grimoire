@@ -40,6 +40,7 @@
 | 2027-01-01 | cash-forecast-timing-variance-attributor | finance | Treasury Analyst / FP&A Cash Forecasting Analyst | https://github.com/Xeebs/grimoire/discussions/60 | |
 | 2027-01-01 | proof-of-claim-reconciliation-triager | legal | Bankruptcy Claims Agent / Restructuring Paralegal (Chapter 11 Claims Reconciliation) | https://github.com/Xeebs/grimoire/discussions/61 | |
 | 2027-01-02 | screening-alert-disposition-drafter | finance | AML/BSA Compliance Analyst (Sanctions and Watchlist Alert Investigation) | https://github.com/Xeebs/grimoire/discussions/62 | |
+| 2027-01-02 | sow-scope-boundary-classifier | consulting | Engagement Manager / Project Lead (Professional Services) | https://github.com/Xeebs/grimoire/discussions/63 | |
 <!-- Published skills are logged here by the deploy skill -->
 
 ## loan-covenant-compliance-spreader
